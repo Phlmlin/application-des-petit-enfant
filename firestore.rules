@@ -1,0 +1,169 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened security primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBoundedStringList(listVal, maxLen) {
+      return listVal is list &&
+             listVal.size() <= maxLen &&
+             (listVal.size() == 0 || listVal[0] is string);
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.childName is string &&
+             data.childName.size() >= 1 && data.childName.size() <= 40 &&
+             data.avatarId is string &&
+             data.avatarId.size() >= 1 && data.avatarId.size() <= 32 &&
+             data.avatarSkin is int && data.avatarSkin >= 0 && data.avatarSkin <= 3 &&
+             data.avatarHair is int && data.avatarHair >= 0 && data.avatarHair <= 3 &&
+             data.avatarShirt is int && data.avatarShirt >= 0 && data.avatarShirt <= 3 &&
+             data.avatarAccessory is string && data.avatarAccessory.size() <= 32 &&
+             isBoundedStringList(data.ownedAccessories, 20) &&
+             data.totalStars is int && data.totalStars >= 0 && data.totalStars <= 10000 &&
+             data.coins is int && data.coins >= 0 && data.coins <= 1000000 &&
+             data.currentStage is int && data.currentStage >= 1 && data.currentStage <= 500 &&
+             data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 10000 &&
+             data.niveauIndex is int && data.niveauIndex >= 0 && data.niveauIndex <= 14 &&
+             data.activeMode is string && (data.activeMode == 'enfants' || data.activeMode == 'adultes') &&
+             data.soundEnabled is bool &&
+             data.profileCompleted is bool &&
+             isBoundedStringList(data.unlockedBadges, 50) &&
+             isBoundedStringList(data.visitedWorlds, 30) &&
+             isBoundedStringList(data.acquiredSkills, 100) &&
+             data.playSeconds is int && data.playSeconds >= 0 && data.playSeconds <= 100000000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidStageProgress(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.mode is string && (data.mode == 'enfants' || data.mode == 'adultes') &&
+             data.worldId is string && data.worldId.size() >= 1 && data.worldId.size() <= 32 &&
+             data.completed is bool &&
+             data.stars is int && data.stars >= 0 && data.stars <= 3 &&
+             data.bestScore is int && data.bestScore >= 0 && data.bestScore <= 100 &&
+             data.runs is int && data.runs >= 0 && data.runs <= 100000 &&
+             data.perfect is bool &&
+             data.adaptiveLevel is int && data.adaptiveLevel >= 1 && data.adaptiveLevel <= 8 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'childName', 'avatarId', 'avatarSkin', 'avatarHair',
+                         'avatarShirt', 'avatarAccessory', 'ownedAccessories', 'totalStars',
+                         'coins', 'currentStage', 'streakDays', 'niveauIndex', 'activeMode',
+                         'soundEnabled', 'profileCompleted', 'unlockedBadges', 'visitedWorlds',
+                         'acquiredSkills', 'playSeconds', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'childName', 'avatarId', 'avatarSkin', 'avatarHair',
+                         'avatarShirt', 'avatarAccessory', 'ownedAccessories', 'totalStars',
+                         'coins', 'currentStage', 'streakDays', 'niveauIndex', 'activeMode',
+                         'soundEnabled', 'profileCompleted', 'unlockedBadges', 'visitedWorlds',
+                         'acquiredSkills', 'playSeconds', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt && (
+                         // Action 1: Profile, avatar, accessory shop, or preferences update
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'childName', 'avatarId', 'avatarSkin', 'avatarHair', 'avatarShirt',
+                           'avatarAccessory', 'ownedAccessories', 'coins', 'niveauIndex',
+                           'activeMode', 'soundEnabled', 'profileCompleted', 'updatedAt'
+                         ]) ||
+                         // Action 2: Gameplay progression, rewards, badges, and play time update
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'totalStars', 'coins', 'currentStage', 'streakDays',
+                           'unlockedBadges', 'visitedWorlds', 'acquiredSkills',
+                           'playSeconds', 'activeMode', 'updatedAt'
+                         ]) ||
+                         // Action 3: Parent progress reset
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'totalStars', 'coins', 'currentStage', 'streakDays',
+                           'ownedAccessories', 'avatarAccessory', 'niveauIndex', 'activeMode',
+                           'unlockedBadges', 'visitedWorlds', 'acquiredSkills',
+                           'playSeconds', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /stages/{stageId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(stageId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(stageId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'mode', 'worldId', 'completed', 'stars',
+                           'bestScore', 'runs', 'perfect', 'adaptiveLevel',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'mode', 'worldId', 'completed', 'stars',
+                           'bestScore', 'runs', 'perfect', 'adaptiveLevel',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidStageProgress(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(stageId) &&
+                         isValidStageProgress(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().mode == existing().mode &&
+                         incoming().worldId == existing().worldId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'completed', 'stars', 'bestScore', 'runs',
+                           'perfect', 'adaptiveLevel', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(stageId);
+      }
+    }
+  }
+}

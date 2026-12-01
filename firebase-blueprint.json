@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Child profile, customizable avatar, global progression counters, badges, skills, and audio preferences for L'Académie des petits génies.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this profile."
+        },
+        "childName": {
+          "type": "string",
+          "description": "Display first name of the child."
+        },
+        "avatarId": {
+          "type": "string",
+          "description": "Selected avatar style identifier."
+        },
+        "avatarSkin": {
+          "type": "integer",
+          "description": "Skin color palette index (0-3)."
+        },
+        "avatarHair": {
+          "type": "integer",
+          "description": "Hair color palette index (0-3)."
+        },
+        "avatarShirt": {
+          "type": "integer",
+          "description": "Shirt color palette index (0-3)."
+        },
+        "avatarAccessory": {
+          "type": "string",
+          "description": "Currently equipped accessory ID, or empty string if none."
+        },
+        "ownedAccessories": {
+          "type": "array",
+          "description": "List of purchased accessory IDs."
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Total cumulative stars earned across all stages."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Spendable reward coins for the avatar accessory shop."
+        },
+        "currentStage": {
+          "type": "integer",
+          "description": "1-based index of the current active stage."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Current learning streak count."
+        },
+        "niveauIndex": {
+          "type": "integer",
+          "description": "School grade index from Petite Section (0) to Terminale (14)."
+        },
+        "activeMode": {
+          "type": "string",
+          "enum": ["enfants", "adultes"],
+          "description": "Currently selected space mode."
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Whether sound effects and text-to-speech prompts are enabled."
+        },
+        "profileCompleted": {
+          "type": "boolean",
+          "description": "Whether initial child name and avatar setup has been completed."
+        },
+        "unlockedBadges": {
+          "type": "array",
+          "description": "List of unlocked badge IDs."
+        },
+        "visitedWorlds": {
+          "type": "array",
+          "description": "List of visited world IDs."
+        },
+        "acquiredSkills": {
+          "type": "array",
+          "description": "List of mastered educational skill labels."
+        },
+        "playSeconds": {
+          "type": "integer",
+          "description": "Cumulative play time in seconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on each update."
+        }
+      },
+      "required": [
+        "userId",
+        "childName",
+        "avatarId",
+        "avatarSkin",
+        "avatarHair",
+        "avatarShirt",
+        "avatarAccessory",
+        "ownedAccessories",
+        "totalStars",
+        "coins",
+        "currentStage",
+        "streakDays",
+        "niveauIndex",
+        "activeMode",
+        "soundEnabled",
+        "profileCompleted",
+        "unlockedBadges",
+        "visitedWorlds",
+        "acquiredSkills",
+        "playSeconds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StageProgress": {
+      "title": "StageProgress",
+      "description": "Per-game/stage completion state, best star rating, score, and adaptive difficulty level.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["enfants", "adultes"],
+          "description": "Space mode to which this stage belongs."
+        },
+        "worldId": {
+          "type": "string",
+          "description": "Parent world identifier."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the stage has been completed at least once."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Best stars earned on this stage (0 to 3)."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Best first-try score achieved on this stage."
+        },
+        "runs": {
+          "type": "integer",
+          "description": "Number of completed runs on this stage."
+        },
+        "perfect": {
+          "type": "boolean",
+          "description": "Whether the player completed a zero-error run."
+        },
+        "adaptiveLevel": {
+          "type": "integer",
+          "description": "Current adaptive difficulty level (1 to 8)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": [
+        "userId",
+        "mode",
+        "worldId",
+        "completed",
+        "stars",
+        "bestScore",
+        "runs",
+        "perfect",
+        "adaptiveLevel",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile, avatar settings, coins, badges, and global stats."
+    },
+    "/users/{userId}/stages/{stageId}": {
+      "schema": { "$ref": "#/entities/StageProgress" },
+      "description": "User-scoped subcollection tracking completion, stars, best score, and adaptive difficulty per game stage."
+    }
+  }
+}

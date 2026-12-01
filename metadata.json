@@ -1,0 +1,6 @@
+{
+  "name": "Petits Génies",
+  "description": "L'Académie des petits génies — Application éducative et ludique avec mondes interactifs, avatar personnalisable, récompenses et sauvegarde Cloud Firestore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

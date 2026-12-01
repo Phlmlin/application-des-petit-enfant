@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L’Académie des petits génies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:'Fredoka',system-ui,-apple-system,'Segoe UI',sans-serif;color:#2d2a4a;background:linear-gradient(180deg,#9fdcff 0%,#e9f8ff 55%,#fff4d6 100%);background-attachment:fixed;touch-action:manipulation}
+#app{max-width:560px;min-height:100vh;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px 28px;display:flex;flex-direction:column;gap:14px}
+h1{margin:6px 0 0;text-align:center;font-size:clamp(28px,8vw,40px);line-height:1.05;color:#4b3f9e;text-shadow:0 2px 0 #fff}
+h2{margin:4px 0;font-size:26px;color:#4b3f9e;text-align:center}
+p{margin:0;line-height:1.35}
+small{font-size:15px;opacity:.85}
+b{font-weight:700}
+.btn{font:inherit;font-weight:600;font-size:21px;min-height:58px;width:100%;border:0;border-radius:22px;padding:12px 18px;color:#fff;background:#ff8a5b;box-shadow:0 6px 0 #d4643a;cursor:pointer;transition:transform .08s}
+.btn:active{transform:translateY(4px)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.green{background:#4cb782;box-shadow:0 6px 0 #2f8a5f}
+.btn.blue{background:#3fa7d6;box-shadow:0 6px 0 #2a7fa8}
+.btn.gold{background:#f5b841;box-shadow:0 6px 0 #c98e1d;color:#4a3300}
+.btn.ghost{background:#fff;color:#4b3f9e;box-shadow:0 6px 0 #d9d4f0}
+.btn.small{width:auto;min-height:46px;font-size:17px;padding:8px 14px;border-radius:16px}
+.btn.center{align-self:center}
+.mode{font:inherit;width:100%;border:0;border-radius:28px;padding:18px 20px;color:#fff;font-size:24px;font-weight:600;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 0 rgba(40,30,90,.18)}
+.mode small{font-size:15px;font-weight:500;opacity:.95}
+.mode.enfants{background:linear-gradient(135deg,#ff8a5b,#ffb347)}
+.mode.adultes{background:linear-gradient(135deg,#3fa7d6,#7c6cf2)}
+.card{background:#fff;border-radius:26px;padding:16px;box-shadow:0 6px 0 rgba(75,63,158,.12);display:flex;flex-direction:column;gap:10px}
+.card.game{flex-direction:row;align-items:center;gap:12px}
+.card.result{text-align:center;align-items:stretch}
+.chip{background:#fff;border-radius:999px;padding:6px 12px;font-weight:600;box-shadow:0 3px 0 rgba(75,63,158,.15)}
+.hud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bar{height:12px;background:#fff;border-radius:99px;overflow:hidden;box-shadow:inset 0 2px 0 rgba(0,0,0,.06)}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#ffd66b);border-radius:99px;transition:width .5s}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.hero{display:flex;justify-content:center}
+.avatar{width:120px;height:auto;filter:drop-shadow(0 6px 4px rgba(75,63,158,.2))}
+.hero .avatar{width:150px}
+.tok{width:58px;flex:none;margin-left:auto}
+.tok .avatar{width:58px;filter:none}
+.foot{text-align:center;font-size:14px;opacity:.7}
+.small-note{font-size:14px;opacity:.75;text-align:center}
+.world{font:inherit;display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:0;border-radius:26px;padding:12px;box-shadow:0 6px 0 rgba(75,63,158,.12);text-align:left;cursor:pointer;color:inherit}
+.world:disabled{cursor:default;filter:grayscale(.9);opacity:.6}
+.wico{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:32px;flex:none}
+.wtxt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.gico{font-size:38px;width:58px;text-align:center;flex:none}
+.gtxt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stars-s{color:#f5b841;font-size:20px;letter-spacing:2px}
+.stars-big{font-size:48px;color:#f5b841;letter-spacing:6px}
+.prompt{align-items:center;text-align:center}
+.ptxt{font-size:clamp(20px,5vw,26px);font-weight:600}
+.big{font-size:28px;font-weight:600}
+.speaker{font-size:30px;background:#eef6ff;border:0;border-radius:50%;width:60px;height:60px;cursor:pointer;box-shadow:0 4px 0 #bcd9ef}
+.visual{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;align-items:center;min-height:90px}
+.seq{display:flex;gap:10px}
+.cell{width:60px;height:60px;border-radius:18px;background:#fff;border:3px solid #c9c2ea;display:grid;place-items:center;font-size:26px;font-weight:700}
+.cell.q{background:#ffe9a8;border-color:#f5b841}
+.sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.grp{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:180px}
+.grp.big{max-width:320px}
+.ap{font-size:30px}
+.ap.eaten{opacity:.25;filter:grayscale(1)}
+.op{font-size:34px;font-weight:700;color:#4b3f9e}
+.bigletter{font-size:110px;line-height:1;font-weight:700;color:#4b3f9e;display:flex;align-items:flex-end;gap:10px}
+.bigletter small{font-size:48px;opacity:.6;margin-bottom:10px}
+.bigemo{font-size:110px;line-height:1}
+.bigcri{font-size:44px;font-weight:700;background:#fff;border-radius:28px;padding:18px 26px;box-shadow:0 6px 0 rgba(75,63,158,.12)}
+.bigword{font-size:clamp(40px,12vw,68px);font-weight:700;color:#4b3f9e;background:#fff;border-radius:28px;padding:14px 24px;box-shadow:0 6px 0 rgba(75,63,158,.12);letter-spacing:2px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.choice{font:inherit;color:#2d2a4a;background:#fff;border:0;border-radius:24px;padding:12px 8px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 6px 0 #d9d4f0;cursor:pointer;font-size:19px;font-weight:600}
+.choice:disabled{cursor:default}
+.choice .e{font-size:44px;line-height:1}
+.choice .ctext{font-size:21px;font-weight:600;text-align:center}
+.choice.wide{min-height:150px}
+.choice.wrong{background:#ffe1dc;box-shadow:0 6px 0 #f2a79a;animation:shake .4s}
+.choice.right{background:#d9f7e6;box-shadow:0 6px 0 #8fd6ae;animation:pop .45s}
+.tree{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;background:#e3f5cf;border-radius:26px;padding:12px;width:100%;min-height:150px}
+.apple{font-size:40px;background:none;border:0;cursor:pointer;padding:0;line-height:1}
+.basket{width:100%;min-height:76px;background:#fff4e0;border:3px dashed #f5b841;border-radius:22px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.basket .lbl{width:100%;font-size:15px;opacity:.8}
+.slots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.slot{width:56px;height:64px;border-radius:16px;background:#fff;border:3px solid #c9c2ea;display:grid;place-items:center;font-size:32px;font-weight:700}
+.tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tile{width:64px;height:64px;border-radius:18px;background:#ffd66b;border:0;font:inherit;font-size:32px;font-weight:700;box-shadow:0 5px 0 #c99a2e;cursor:pointer;color:#4a3300}
+.tile.used{visibility:hidden}
+.tile.wrong{background:#ffb4a6;animation:shake .4s}
+.msg{min-height:30px;text-align:center;font-size:21px;font-weight:600;color:#4b3f9e}
+.gamebar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dots span{display:inline-block;width:16px;height:16px;border-radius:50%;background:#d9d4f0;margin:0 4px}
+.dots .done{background:#4cb782}
+.dots .now{background:#ffb347;transform:scale(1.2)}
+.newb{background:#fff4d6;border-radius:18px;padding:10px;font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sw{width:46px;height:46px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #d9d4f0;cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 4px #4b3f9e}
+.accs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acc{background:#f6f4ff;border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.acc .e{font-size:40px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.badge{background:#f6f4ff;border-radius:18px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.badge span{font-size:34px}
+.badge:not(.got){opacity:.35;filter:grayscale(1)}
+.ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:17px}
+.confetti{position:fixed;top:-40px;font-size:28px;animation:fall 1.6s ease-in forwards;pointer-events:none;z-index:20}
+@keyframes fall{to{transform:translateY(105vh) rotate(300deg);opacity:0}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pop{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* ===== Constantes ===== */
+const KEY='academie-petits-genies-v1';
+const AGES=['3-4 ans','5-6 ans','7-8 ans','9-10 ans'];
+/* Niveaux scolaires (espace enfants). lvl = niveau de départ du moteur de jeu (1 à 8). */
+const NIVEAUX=[
+  {id:'ps',name:'Petite section',cycle:'Maternelle',lvl:1},
+  {id:'ms',name:'Moyenne section',cycle:'Maternelle',lvl:1},
+  {id:'gs',name:'Grande section',cycle:'Maternelle',lvl:2},
+  {id:'cp',name:'CP',cycle:'Primaire',lvl:2},
+  {id:'ce1',name:'CE1',cycle:'Primaire',lvl:3},
+  {id:'ce2',name:'CE2',cycle:'Primaire',lvl:3},
+  {id:'cm1',name:'CM1',cycle:'Primaire',lvl:4},
+  {id:'cm2',name:'CM2',cycle:'Primaire',lvl:4},
+  {id:'6e',name:'6e',cycle:'Collège',lvl:5},
+  {id:'5e',name:'5e',cycle:'Collège',lvl:5},
+  {id:'4e',name:'4e',cycle:'Collège',lvl:6},
+  {id:'3e',name:'3e',cycle:'Collège',lvl:6},
+  {id:'2nde',name:'Seconde',cycle:'Lycée',lvl:7},
+  {id:'1re',name:'Première',cycle:'Lycée',lvl:7},
+  {id:'tle',name:'Terminale',cycle:'Lycée',lvl:8}
+];
+/* Ancien réglage d’âge (index de AGES) -> niveau scolaire équivalent, pour les sauvegardes v2. */
+const AGE_TO_NIV=[0,2,4,6];
+const SKINS=['#F6D2B5','#E0A97E','#B9825A','#7A4E33'];
+const HAIRS=['#3B2A20','#E8B04B','#C9432D','#2E5BA8'];
+const SHIRTS=['#FF8A5B','#4CB782','#3FA7D6','#7C6CF2'];
+const ACCS=[
+  {id:'chapeau',e:'🎩',cost:10,y:16,fs:36},
+  {id:'couronne',e:'👑',cost:20,y:14,fs:34},
+  {id:'diplome',e:'🎓',cost:15,y:14,fs:34},
+  {id:'lunettes',e:'🕶️',cost:12,y:66,fs:28}
+];
+const WORLDS_E=[
+  {id:'chiffres',name:'Le monde des chiffres',icon:'🔢',color:'#FF8A5B',need:0,games:['ramasser','manquant','addition','soustraire','comparer']},
+  {id:'lettres',name:'La forêt des lettres',icon:'🌳',color:'#4CB782',need:0,games:['associer','lire-mot','former-mot']},
+  {id:'animaux',name:'Le royaume des animaux',icon:'🦁',color:'#F5B841',need:4,games:['cri','nourrir']},
+  {id:'langues',name:'Le pays des langues',icon:'🗣️',color:'#FF6F91',need:3,games:['mots-anglais','mots-espagnol'],note:'Mots de base en anglais et en espagnol : couleurs, animaux, nombres et salutations.'},
+  {id:'espace',name:'L’espace des découvertes',icon:'🚀',color:'#7C6CF2',need:10,games:['espace-planetes','espace-corps','espace-nature']},
+  {id:'ville',name:'La ville des connaissances',icon:'🏙️',color:'#3FA7D6',need:16,games:['ville-metiers','ville-transports','ville-lieux']},
+  {id:'village',name:'Le village africain',icon:'🌍',color:'#E0786B',need:22,games:['village-capitales','village-nature'],note:'Capitales, fleuves, paysages et animaux d’Afrique.'}
+];
+const WORLDS_A=[
+  {id:'calcul',name:'Le calcul mental',icon:'🧮',color:'#3FA7D6',need:0,games:['calcul-rapide','calcul-ecole','pourcentages']},
+  {id:'logique',name:'La logique',icon:'🧠',color:'#7C6CF2',need:3,games:['suite-logique','raisonnement-logique','intrus']},
+  {id:'culture',name:'Culture et langue',icon:'📚',color:'#E0786B',need:6,games:['quiz-culture','culture-histoire','culture-geo','culture-sciences','culture-lettres','culture-institutions','orthographe','vocabulaire']},
+  {id:'savoirs',name:'Savoirs pratiques',icon:'🎓',color:'#6C9A3B',need:0,games:['savoirs-metiers','savoirs-numerique','savoirs-vie','savoirs-gestion','savoirs-travail'],note:'Des définitions simples pour comprendre le monde du travail, le numérique, la santé et la vie courante.'},
+  {id:'langues',name:'Centre international des langues',icon:'🌍',color:'#2E8BC0',need:0,games:['lang-anglais','lang-espagnol','lang-allemand'],note:'Vocabulaire courant, puis professionnel et plus avancé (anglais, espagnol, allemand). Les traductions doivent être vérifiées par des locuteurs natifs avant diffusion large. Langues africaines (lingala, swahili, kikongo, tshiluba, wolof, yoruba, hausa, zoulou, xhosa, akan, bambara) : contenus en préparation, pas encore disponibles.'}
+];
+const MODES={
+  enfants:{name:'Espace enfants',icon:'🧒',worlds:WORLDS_E},
+  adultes:{name:'Espace grandes personnes',icon:'🧑',worlds:WORLDS_A}
+};
+const GAMES={
+  'ramasser':{title:'Ramasse les pommes',icon:'🍎',desc:'Ramasse le bon nombre de pommes.',skill:'Compter jusqu’à 10',world:'chiffres'},
+  'manquant':{title:'Le chiffre manquant',icon:'🔢',desc:'Trouve le nombre qui manque dans la suite.',skill:'Suites de nombres',world:'chiffres'},
+  'addition':{title:'Petites additions',icon:'➕',desc:'Additionne, jusqu’à 100 à la fin.',skill:'Additions',world:'chiffres'},
+  'soustraire':{title:'Il en reste combien ?',icon:'➖',desc:'Retire ce qui est mangé ou pris.',skill:'Soustractions',world:'chiffres'},
+  'comparer':{title:'Qui est le plus grand ?',icon:'⚖️',desc:'Compare les groupes et les nombres.',skill:'Comparer les nombres',world:'chiffres'},
+  'associer':{title:'La lettre et l’image',icon:'🔤',desc:'Trouve l’image avec la bonne lettre.',skill:'Reconnaître les lettres',world:'lettres'},
+  'lire-mot':{title:'Lis le mot',icon:'📖',desc:'Lis le mot écrit et trouve l’image.',skill:'Lire des mots',world:'lettres'},
+  'former-mot':{title:'Forme le mot',icon:'🧩',desc:'Remets les lettres dans le bon ordre.',skill:'Former des mots',world:'lettres'},
+  'cri':{title:'Qui fait ce cri ?',icon:'🐮',desc:'Écoute le cri et trouve l’animal.',skill:'Les cris des animaux',world:'animaux'},
+  'nourrir':{title:'Au repas !',icon:'🥕',desc:'Trouve ce que mange chaque animal.',skill:'Le repas des animaux',world:'animaux'},
+  'calcul-rapide':{title:'Calcul rapide',icon:'⚡',desc:'Additions, multiplications, divisions.',skill:'Calcul mental',world:'calcul'},
+  'pourcentages':{title:'Pourcentages',icon:'📊',desc:'Combien font 15 % de 80 ?',skill:'Pourcentages',world:'calcul'},
+  'suite-logique':{title:'Suites logiques',icon:'🔗',desc:'Suites de nombres, analogies et raisonnements.',skill:'Raisonnement logique',world:'logique'},
+  'intrus':{title:'L’intrus',icon:'🔍',desc:'Trouve celui qui ne va pas avec les autres.',skill:'Classer et comparer',world:'logique'},
+  'quiz-culture':{title:'Quiz culture générale',icon:'🌍',desc:'Géographie, sciences, histoire.',skill:'Culture générale',world:'culture'},
+  'orthographe':{title:'Bien écrire',icon:'✍️',desc:'Repère la bonne orthographe.',skill:'Orthographe',world:'culture'},
+  'vocabulaire':{title:'Synonymes et contraires',icon:'🔄',desc:'Trouve le synonyme ou le contraire.',skill:'Vocabulaire',world:'culture'},
+  'mots-anglais':{title:'Les mots en anglais',icon:'🇬🇧',desc:'Dis les couleurs, les animaux et les nombres en anglais.',skill:'Mots en anglais',world:'langues'},
+  'mots-espagnol':{title:'Les mots en espagnol',icon:'🇪🇸',desc:'Dis les couleurs, les animaux et les nombres en espagnol.',skill:'Mots en espagnol',world:'langues'},
+  'lang-anglais':{title:'Vocabulaire anglais',icon:'🇬🇧',desc:'Vocabulaire courant et professionnel, dans les deux sens.',skill:'Vocabulaire anglais de base',world:'langues'},
+  'lang-espagnol':{title:'Vocabulaire espagnol',icon:'🇪🇸',desc:'Vocabulaire courant et professionnel, dans les deux sens.',skill:'Vocabulaire espagnol de base',world:'langues'},
+  'lang-allemand':{title:'Vocabulaire allemand',icon:'🇩🇪',desc:'Vocabulaire courant et professionnel, dans les deux sens.',skill:'Vocabulaire allemand de base',world:'langues'},
+  'espace-planetes':{title:'Le système solaire',icon:'🪐',desc:'Les planètes, le Soleil et la Lune.',skill:'Le système solaire',world:'espace'},
+  'espace-corps':{title:'Mon corps et mes sens',icon:'👂',desc:'Les sens et les organes du corps.',skill:'Mon corps',world:'espace'},
+  'espace-nature':{title:'Saisons et animaux',icon:'🌱',desc:'Les saisons, les animaux et la nature.',skill:'Saisons et animaux',world:'espace'},
+  'ville-metiers':{title:'Les métiers de la ville',icon:'👷',desc:'Qui fait quoi dans la ville ?',skill:'Les métiers',world:'ville'},
+  'ville-transports':{title:'Les transports',icon:'🚆',desc:'Quel moyen de transport pour quel usage ?',skill:'Les transports',world:'ville'},
+  'ville-lieux':{title:'Les lieux de la ville',icon:'🏪',desc:'Où acheter, emprunter ou envoyer ?',skill:'Les lieux de la ville',world:'ville'},
+  'village-capitales':{title:'Capitales d’Afrique',icon:'🗺️',desc:'Retrouve la capitale de chaque pays.',skill:'Capitales d’Afrique',world:'village'},
+  'village-nature':{title:'Afrique : animaux et paysages',icon:'🦒',desc:'Animaux, fleuves et montagnes d’Afrique.',skill:'Nature d’Afrique',world:'village'},
+  'savoirs-metiers':{title:'Métiers et entreprise',icon:'💼',desc:'Gérant, marketeur, comptable… qui fait quoi ?',skill:'Connaître les métiers',world:'savoirs'},
+  'savoirs-numerique':{title:'Numérique',icon:'💻',desc:'Ordinateur, logiciel, internet…',skill:'Culture numérique',world:'savoirs'},
+  'savoirs-vie':{title:'Santé et vie courante',icon:'🩺',desc:'Médecin, médicament, vaccin, habitat…',skill:'Santé et vie courante',world:'savoirs'},
+  'savoirs-gestion':{title:'Gestion et affaires',icon:'📑',desc:'Facture, bilan, TVA, trésorerie, budget.',skill:'Gestion d’entreprise',world:'savoirs'},
+  'savoirs-travail':{title:'Emploi et formation',icon:'🤝',desc:'CV, contrat, entretien, diplômes, ressources humaines.',skill:'Emploi et formation',world:'savoirs'},
+  'calcul-ecole':{title:'Calcul de l’école',icon:'📐',desc:'Divisions, fractions, décimaux, priorités, PGCD, règle de trois.',skill:'Calcul écrit',world:'calcul'},
+  'raisonnement-logique':{title:'Raisonnement',icon:'💡',desc:'Analogies, syllogismes et déductions.',skill:'Raisonnement',world:'logique'},
+  'culture-histoire':{title:'Histoire',icon:'🏛️',desc:'Dates, événements et personnages clés.',skill:'Histoire générale',world:'culture'},
+  'culture-geo':{title:'Géographie du monde',icon:'🗺️',desc:'Capitales, fleuves, sommets et pays d’Afrique.',skill:'Géographie',world:'culture'},
+  'culture-sciences':{title:'Sciences',icon:'🔬',desc:'Corps humain, chimie, physique et unités.',skill:'Sciences',world:'culture'},
+  'culture-lettres':{title:'Littérature et arts',icon:'🖋️',desc:'Auteurs, œuvres et peintres.',skill:'Littérature et arts',world:'culture'},
+  'culture-institutions':{title:'Institutions et économie',icon:'🏛️',desc:'ONU, FMI, OMS, inflation, PIB.',skill:'Institutions',world:'culture'}
+};
+const IMG=[
+  {w:'abeille',e:'🐝'},{w:'banane',e:'🍌'},{w:'chat',e:'🐱'},{w:'fraise',e:'🍓'},{w:'lion',e:'🦁'},
+  {w:'maison',e:'🏠'},{w:'pomme',e:'🍎'},{w:'soleil',e:'☀️'},{w:'tortue',e:'🐢'},{w:'vache',e:'🐄'},
+  {w:'dauphin',e:'🐬'},{w:'girafe',e:'🦒'},{w:'hibou',e:'🦉'},{w:'nuage',e:'☁️'},{w:'oiseau',e:'🐦'},
+  {w:'renard',e:'🦊'},{w:'zèbre',e:'🦓'},{w:'éléphant',e:'🐘'},{w:'ballon',e:'⚽'},{w:'poisson',e:'🐟'},
+  {w:'lune',e:'🌙'},{w:'papillon',e:'🦋'},{w:'bateau',e:'🚢'},{w:'chocolat',e:'🍫'},{w:'fromage',e:'🧀'}
+];
+const CRIS=[
+  {a:'vache',n:'la vache',e:'🐮',c:'Meuh !'},{a:'chien',n:'le chien',e:'🐶',c:'Ouaf ouaf !'},
+  {a:'chat',n:'le chat',e:'🐱',c:'Miaou !'},{a:'canard',n:'le canard',e:'🦆',c:'Coin coin !'},
+  {a:'cochon',n:'le cochon',e:'🐷',c:'Groin groin !'},{a:'coq',n:'le coq',e:'🐓',c:'Cocorico !'},
+  {a:'mouton',n:'le mouton',e:'🐑',c:'Bêê !'},{a:'lion',n:'le lion',e:'🦁',c:'Rrrr !'}
+];
+const REPAS=[
+  {n:'le lapin',e:'🐰',f:'carotte',fe:'🥕'},{n:'le singe',e:'🐵',f:'banane',fe:'🍌'},
+  {n:'la vache',e:'🐮',f:'herbe',fe:'🌿'},{n:'l’abeille',e:'🐝',f:'fleur',fe:'🌸'},
+  {n:'l’ours',e:'🐻',f:'miel',fe:'🍯'},{n:'l’écureuil',e:'🐿️',f:'noisette',fe:'🌰'}
+];
+const INTRUS=[
+  {items:['chien','chat','vache','serpent'],odd:'serpent'},
+  {items:['carotte','poireau','navet','banane'],odd:'banane'},
+  {items:['rouge','bleu','vert','rapide'],odd:'rapide'},
+  {items:['Paris','Londres','Madrid','Nil'],odd:'Nil'},
+  {items:['Mars','Jupiter','Vénus','Lune'],odd:'Lune'},
+  {items:['triangle','carré','cercle','cube'],odd:'cube'},
+  {items:['lundi','mardi','janvier','jeudi'],odd:'janvier'},
+  {items:['avion','train','bateau','pain'],odd:'pain'},
+  {items:['coton','laine','soie','nylon'],odd:'nylon'},
+  {items:['Ghana','Mali','Japon','Sénégal'],odd:'Japon'},
+  {items:['pomme','fraise','orange','carotte'],odd:'carotte'}
+];
+const QUIZ=[
+  {q:'Quelle est la capitale du Gabon ?',a:'Libreville',w:['Franceville','Port-Gentil','Oyem']},
+  {q:'Quelle est la capitale du Sénégal ?',a:'Dakar',w:['Thiès','Saint-Louis','Ziguinchor']},
+  {q:'Quelle est la capitale politique de la Côte d’Ivoire ?',a:'Yamoussoukro',w:['Abidjan','Bouaké','Korhogo']},
+  {q:'Quelle est la capitale de l’Australie ?',a:'Canberra',w:['Sydney','Melbourne','Perth']},
+  {q:'Quel est le plus long fleuve d’Afrique ?',a:'Le Nil',w:['Le Niger','Le Congo','Le Zambèze']},
+  {q:'Quelle est la planète la plus proche du Soleil ?',a:'Mercure',w:['Vénus','Mars','Jupiter']},
+  {q:'Quelle planète est surnommée la planète rouge ?',a:'Mars',w:['Saturne','Neptune','Vénus']},
+  {q:'Combien de côtés a un hexagone ?',a:'6',w:['5','7','8']},
+  {q:'Quel est le symbole chimique de l’or ?',a:'Au',w:['Or','Ag','Fe']},
+  {q:'En quelle année commence la Révolution française ?',a:'1789',w:['1492','1815','1914']},
+  {q:'Qui a peint la Joconde ?',a:'Léonard de Vinci',w:['Michel-Ange','Raphaël','Vermeer']},
+  {q:'Quel est le plus grand océan du monde ?',a:'Le Pacifique',w:['L’Atlantique','L’Indien','L’Arctique']},
+  {q:'Combien de jours compte une année bissextile ?',a:'366',w:['365','364','360']},
+  {q:'Combien d’os compte environ le squelette d’un adulte ?',a:'206',w:['106','306','150']},
+  {q:'Quel organe pompe le sang dans le corps ?',a:'Le cœur',w:['Le foie','Les poumons','Le cerveau']},
+  {q:'Quel est le continent le plus peuplé ?',a:'L’Asie',w:['L’Afrique','L’Europe','L’Amérique']},
+  {q:'Qui a écrit « Les Misérables » ?',a:'Victor Hugo',w:['Émile Zola','Molière','Jules Verne']},
+  {q:'Quel est le plus petit pays du monde ?',a:'Le Vatican',w:['Monaco','Nauru','Saint-Marin']},
+  {q:'Combien de cordes possède une guitare classique ?',a:'6',w:['4','8','12']},
+  {q:'Quel gaz les plantes absorbent-elles pour la photosynthèse ?',a:'Le dioxyde de carbone',w:['Le diazote','L’oxygène','L’hydrogène']}
+];
+const ORTHO=[
+  ['accueillir','acueillir','accueilir'],['occasion','ocassion','occassion'],
+  ['exceptionnel','exeptionnel','exceptionel'],['personne','persone','personnne'],
+  ['dictionnaire','dictionaire','dictionnnaire'],['rythme','rithme','rhytme'],
+  ['éléphant','éléfant','élefant'],['parallèle','parralèle','paralèle'],
+  ['appartement','apartement','appartment'],['immédiatement','imédiatement','immédiatment'],
+  ['attention','atention','attension']
+];
+const VOCAB=[
+  {p:'Synonyme de « rapide »',a:'vite',w:['lent','lourd','calme']},
+  {p:'Contraire de « ancien »',a:'nouveau',w:['vieux','lointain','proche']},
+  {p:'Synonyme de « content »',a:'heureux',w:['triste','fâché','fatigué']},
+  {p:'Contraire de « courageux »',a:'peureux',w:['fort','rapide','gentil']},
+  {p:'Synonyme de « magnifique »',a:'superbe',w:['laid','ennuyeux','minuscule']},
+  {p:'Contraire de « intérieur »',a:'extérieur',w:['centre','milieu','profond']},
+  {p:'Synonyme de « commencer »',a:'débuter',w:['finir','terminer','arrêter']},
+  {p:'Contraire de « riche »',a:'pauvre',w:['cher','énorme','fortuné']},
+  {p:'Synonyme de « finir »',a:'terminer',w:['commencer','ouvrir','rester']},
+  {p:'Contraire de « épais »',a:'mince',w:['large','gros','lourd']}
+];
+const BADGES={
+  'premier-pas':{icon:'👣',name:'Premier pas',mode:null,test:p=>Object.keys(p.played).length>=1},
+  'sans-faute':{icon:'💯',name:'Sans faute',mode:null,test:p=>Object.values(p.played).some(x=>x.perfect)},
+  'etoile':{icon:'⭐',name:'Étoile brillante',mode:null,test:p=>totalStars(p)>=10},
+  'explorateur':{icon:'🧭',name:'Explorateur',mode:null,test:p=>p.visited.length>=3},
+  'petit-compteur':{icon:'🍎',name:'Petit compteur',mode:'enfants',test:p=>best(p,'ramasser')>=3},
+  'lecteur':{icon:'📖',name:'Lecteur en herbe',mode:'enfants',test:p=>best(p,'lire-mot')>=3||best(p,'former-mot')>=3},
+  'ami-animaux':{icon:'🦁',name:'Ami des animaux',mode:'enfants',test:p=>best(p,'cri')>=2&&best(p,'nourrir')>=2},
+  'esprit-vif':{icon:'⚡',name:'Esprit vif',mode:'adultes',test:p=>best(p,'calcul-rapide')>=3&&best(p,'pourcentages')>=2},
+  'logicien':{icon:'🧠',name:'Logicien',mode:'adultes',test:p=>best(p,'suite-logique')>=3||best(p,'intrus')>=3},
+  'culture-generale':{icon:'🌍',name:'Culture générale',mode:'adultes',test:p=>best(p,'quiz-culture')>=3},
+  'bien-ecrit':{icon:'✍️',name:'Bien écrit',mode:'adultes',test:p=>best(p,'orthographe')>=3||best(p,'vocabulaire')>=3},
+  'petit-linguiste':{icon:'🗣️',name:'Petit linguiste',mode:'enfants',test:p=>best(p,'mots-anglais')>=3||best(p,'mots-espagnol')>=3},
+  'polyglotte':{icon:'🌍',name:'Polyglotte',mode:'adultes',test:p=>best(p,'lang-anglais')>=3&&best(p,'lang-espagnol')>=3&&best(p,'lang-allemand')>=3},
+  'petit-curieux':{icon:'🔭',name:'Petit curieux',mode:'enfants',test:p=>['espace-planetes','ville-metiers','village-capitales'].some(g=>best(p,g)>=3)},
+  'savant':{icon:'🎓',name:'Savant pratique',mode:'adultes',test:p=>['savoirs-metiers','savoirs-numerique','savoirs-vie'].every(g=>best(p,g)>=3)}
+};
+
+/* ===== Utilitaires ===== */
+const $app=document.getElementById('app');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=rnd(0,i);[x[i],x[j]]=[x[j],x[i]];}return x;};
+const apples=n=>Array.from({length:n},()=>'<span class="ap">🍎</span>').join('');
+const wordMax=l=>[4,4,5,5,6,7,8,9][l-1];
+const distractors=(ans,count,spread,min=0)=>{
+  const set=new Set();let g=0;
+  while(set.size<count&&g++<500){const w=ans+rnd(1,spread)*(Math.random()<.5?-1:1);if(w>=min&&w!==ans)set.add(w);}
+  let k=2;
+  while(set.size<count){const w=ans+k;k++;if(w>=min&&w!==ans)set.add(w);}
+  return [...set].slice(0,count);
+};
+const numOpts=(ans,count,spread,min=0)=>shuffle([ans,...distractors(ans,count-1,spread,min)]).map(n=>({ok:n===ans,html:`<span class="e">${n}</span>`}));
+const txtOpts=(ans,list)=>shuffle([ans,...list]).map(x=>({ok:x===ans,html:`<span class="ctext">${x}</span>`}));
+
+/* ===== État et sauvegarde ===== */
+let MODE='enfants';
+const newP=()=>({played:{},lvl:{},visited:[],skills:[],badges:[],at:null});
+const PR=()=>S.m[MODE];
+function defaultState(){
+  return {coins:0,owned:[],avatar:{skin:0,hair:0,shirt:0,acc:null},niveau:0,sound:true,seconds:0,m:{enfants:newP(),adultes:newP()}};
+}
+function loadState(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){
+      const o=JSON.parse(raw),b=defaultState();
+      if(o.played){
+        b.m.enfants=Object.assign(newP(),{played:o.played||{},lvl:o.lvl||{},visited:o.visited||[],skills:o.skills||[],badges:o.badges||[],at:o.at||null});
+        b.coins=o.coins||0;b.owned=o.owned||[];b.avatar=o.avatar||b.avatar;b.ageIdx=o.ageIdx||0;b.sound=o.sound!==false;b.seconds=o.seconds||0;
+      }else{
+        Object.assign(b,o);
+        b.m={enfants:Object.assign(newP(),(o.m&&o.m.enfants)||{}),adultes:Object.assign(newP(),(o.m&&o.m.adultes)||{})};
+      }
+      b.niveau=Math.min(NIVEAUX.length-1,Math.max(0,typeof o.niveau==='number'?o.niveau:(AGE_TO_NIV[o.ageIdx||0]||0)));
+      return b;
+    }
+  }catch(e){}
+  return defaultState();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let S=loadState();
+
+const baseLevel=()=>MODE==='adultes'?5:NIVEAUX[S.niveau].lvl;
+const levelOf=g=>PR().lvl[g]||baseLevel();
+const best=(p,g)=>(p.played[g]&&p.played[g].best)||0;
+const totalStars=p=>Object.keys(p.played).reduce((a,g)=>a+(p.played[g].best||0),0);
+const curWorlds=()=>MODES[MODE].worlds;
+function worldStatus(w,p){
+  p=p||PR();
+  if(totalStars(p)<w.need)return 'locked';
+  return w.games.length?'open':'soon';
+}
+
+/* ===== Son et voix ===== */
+let AC=null;
+function unlockAudio(){
+  try{
+    if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}
+    if(AC&&AC.state==='suspended')AC.resume();
+  }catch(e){}
+}
+function beep(kind){
+  if(!S.sound||!AC||AC.state!=='running')return;
+  try{
+    const seq=kind==='ok'?[523,659,784]:kind==='no'?[240,200]:[660];
+    const t0=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+    o.type='sine';o.connect(g);g.connect(AC.destination);
+    seq.forEach((f,i)=>o.frequency.setValueAtTime(f,t0+i*0.13));
+    g.gain.setValueAtTime(0.18,t0);
+    const end=t0+0.13*seq.length+0.2;
+    g.gain.exponentialRampToValueAtTime(0.001,end);
+    o.start(t0);o.stop(end);
+  }catch(e){}
+}
+function say(text,lang){
+  if(!S.sound||!text||!('speechSynthesis' in window))return;
+  try{
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=lang||'fr-FR';u.rate=0.9;u.pitch=1.1;
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){}
+}
+function burst(){
+  const em=['⭐','🎉','✨','🌟','🎈','💛'];
+  for(let i=0;i<12;i++){
+    const s=document.createElement('span');
+    s.className='confetti';s.textContent=pick(em);
+    s.style.left=rnd(3,92)+'vw';s.style.animationDelay=(Math.random()*0.4).toFixed(2)+'s';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),2200);
+  }
+}
+
+/* ===== Personnage ===== */
+function avatarSVG(){
+  const a=S.avatar,acc=ACCS.find(x=>x.id===a.acc);
+  return `<svg class="avatar" viewBox="0 -14 120 170" aria-hidden="true">
+<rect x="30" y="86" width="60" height="58" rx="22" fill="${SHIRTS[a.shirt]}"/>
+<rect x="52" y="68" width="16" height="20" fill="${SKINS[a.skin]}"/>
+<circle cx="60" cy="55" r="34" fill="${SKINS[a.skin]}"/>
+<path d="M25 56Q22 16 60 18Q98 16 95 56Q86 36 60 38Q36 36 25 56Z" fill="${HAIRS[a.hair]}"/>
+<circle cx="48" cy="60" r="4.5" fill="#2b1b12"/><circle cx="72" cy="60" r="4.5" fill="#2b1b12"/>
+<circle cx="40" cy="70" r="6" fill="#ff8fa3" opacity=".45"/><circle cx="80" cy="70" r="6" fill="#ff8fa3" opacity=".45"/>
+<path d="M50 72Q60 81 70 72" stroke="#2b1b12" stroke-width="3" fill="none" stroke-linecap="round"/>
+${acc?`<text x="60" y="${acc.y}" font-size="${acc.fs}" text-anchor="middle">${acc.e}</text>`:''}
+</svg>`;
+}
+
+/* ===== Questions : espace enfants ===== */
+function makeKids(gid,lvl){
+  switch(gid){
+    case 'ramasser':{
+      const lo=lvl<=2?2:lvl<=4?3:lvl<=6?5:7, hi=lvl<=2?5:lvl<=4?8:lvl<=6?10:12;
+      const target=rnd(lo,hi), total=target+rnd(2,lvl>=5?5:4), p=target>1?'s':'';
+      return {type:'collect',prompt:`Ramasse ${target} pomme${p} puis valide !`,speak:`Ramasse ${target} pomme${p}, puis valide.`,target,total,picked:new Set()};
+    }
+    case 'manquant':{
+      const cfg=lvl<=2?{mx:10,st:[1,1]}:lvl<=4?{mx:20,st:[1,2]}:lvl<=6?{mx:50,st:[2,5]}:{mx:100,st:[3,10]};
+      const s=rnd(cfg.st[0],cfg.st[1]), dir=lvl>=5?pick([1,-1]):1;
+      const a=dir===1?rnd(1,cfg.mx-3*s):rnd(3*s+1,cfg.mx);
+      const seq=[0,1,2,3].map(i=>a+dir*i*s), idx=rnd(0,3), v=seq[idx];
+      const cells=seq.map((n,i)=>i===idx?'<div class="cell q">?</div>':`<div class="cell">${n}</div>`).join('');
+      return {type:'choice',prompt:'Quel nombre manque dans la suite ?',speak:'Quel nombre manque dans la suite ?',
+        visual:`<div class="seq">${cells}</div>`,choices:numOpts(v,lvl>=5?4:3,Math.max(2,s),1)};
+    }
+    case 'addition':{
+      if(lvl<=4){
+        const T=lvl<=2?10:16, a=rnd(1,T-1), b=rnd(1,T-a), sum=a+b;
+        return {type:'choice',prompt:'Combien de pommes en tout ?',speak:'Combien de pommes en tout ?',
+          visual:`<div class="sum"><div class="grp">${apples(a)}</div><span class="op">+</span><div class="grp">${apples(b)}</div><span class="op">=</span><span class="op">?</span></div>`,
+          choices:numOpts(sum,3,3,1)};
+      }
+      const big=lvl>=7, a=big?rnd(20,99):rnd(10,60), b=big?rnd(10,99):rnd(5,30), sum=a+b;
+      const txt=`Combien font ${a} + ${b} ?`;
+      return {type:'choice',prompt:txt,speak:`Combien font ${a} plus ${b} ?`,visual:'',choices:numOpts(sum,3,big?9:6,1)};
+    }
+    case 'soustraire':{
+      if(lvl<=3){
+        const T=rnd(3,10), e=rnd(1,T-1), reste=T-e;
+        const eaten=Array.from({length:T},(_,i)=>`<span class="ap${i<e?' eaten':''}">🍎</span>`).join('');
+        const txt=`Il y a ${T} pommes. Tu en manges ${e}. Combien il en reste ?`;
+        return {type:'choice',prompt:txt,speak:txt,visual:`<div class="grp big">${eaten}</div>`,choices:numOpts(reste,3,2,0)};
+      }
+      const big=lvl>=7, a=big?rnd(50,100):rnd(10,50), b=big?rnd(10,Math.min(50,a-10)):rnd(2,Math.floor(a/2)), r=a-b;
+      const txt=`Combien font ${a} moins ${b} ?`;
+      return {type:'choice',prompt:txt,speak:txt,visual:'',choices:numOpts(r,3,big?8:5,0)};
+    }
+    case 'comparer':{
+      if(lvl<=3){
+        const M=lvl<=2?5:8, x=rnd(1,M);
+        let y=rnd(1,M);while(y===x)y=rnd(1,M);
+        return {type:'choice',wide:true,prompt:'Touche le groupe qui a le plus de pommes.',speak:'Touche le groupe qui a le plus de pommes.',visual:'',
+          choices:shuffle([{ok:x>y,html:`<div class="grp">${apples(x)}</div>`},{ok:y>x,html:`<div class="grp">${apples(y)}</div>`}])};
+      }
+      const hi=lvl===4?30:lvl<=6?99:100, lo=lvl===4?1:lvl<=6?10:50;
+      const vals=new Set();while(vals.size<3)vals.add(rnd(lo,hi));
+      const arr=[...vals], mx=Math.max(...arr);
+      return {type:'choice',prompt:'Quel est le plus grand nombre ?',speak:'Quel est le plus grand nombre ?',visual:'',
+        choices:shuffle(arr).map(n=>({ok:n===mx,html:`<span class="e">${n}</span>`}))};
+    }
+    case 'associer':{
+      const endMode=lvl>=5, pool=IMG.filter(z=>/^[a-z]/.test(z.w));
+      const key=z=>endMode?z.w[z.w.length-1].toUpperCase():z.w[0].toUpperCase();
+      const t=pick(pool), K=key(t);
+      const others=shuffle(pool.filter(z=>key(z)!==K)).slice(0,2);
+      const cap=endMode?`Quelle image finit par la lettre ${K} ?`:`Quelle image commence par la lettre ${K} ?`;
+      return {type:'choice',praise:endMode?`Bravo ! ${t.w} finit par ${K} !`:`Bravo ! ${t.w} commence par ${K} !`,
+        prompt:cap,speak:cap,visual:`<div class="bigletter">${K}<small>${K.toLowerCase()}</small></div>`,
+        choices:shuffle([t,...others]).map(z=>({ok:z===t,html:`<span class="e">${z.e}</span><span class="cap">${z.w}</span>`}))};
+    }
+    case 'lire-mot':{
+      const t=pick(IMG.filter(z=>z.w.length<=wordMax(lvl)));
+      const n=lvl>=5?4:3, others=shuffle(IMG.filter(z=>z!==t)).slice(0,n-1);
+      return {type:'choice',praise:`Bravo ! Tu sais lire le mot ${t.w} !`,
+        prompt:'Quelle image correspond à ce mot ?',speak:'Quelle image correspond à ce mot ?',
+        visual:`<div class="bigword">${t.w}</div>`,
+        choices:shuffle([t,...others]).map(z=>({ok:z===t,html:`<span class="e">${z.e}</span>`}))};
+    }
+    case 'former-mot':{
+      const t=pick(IMG.filter(z=>z.w.length<=wordMax(lvl)));
+      const extra=lvl>=5?3:2;
+      const alpha=shuffle('abcdefghijklmnopqrstuvwxyz'.split('').filter(c=>!t.w.includes(c)));
+      const tiles=shuffle([...t.w.split(''),...alpha.slice(0,extra)]).map(ch=>({ch,used:false}));
+      return {type:'spell',prompt:'Forme le mot en touchant les lettres.',speak:`Forme le mot ${t.w}.`,
+        word:t.w,emoji:t.e,tiles,filled:[]};
+    }
+    case 'cri':{
+      const t=pick(CRIS), n=lvl>=5?4:3, others=shuffle(CRIS.filter(z=>z!==t)).slice(0,n-1);
+      return {type:'choice',praise:`Bravo ! C’est ${t.n} !`,prompt:'Qui fait ce cri ?',speak:`Écoute bien. ${t.c} Qui fait ce cri ?`,
+        visual:`<div class="bigcri">${t.c}</div>`,
+        choices:shuffle([t,...others]).map(z=>({ok:z===t,html:`<span class="e">${z.e}</span><span class="cap">${z.a}</span>`}))};
+    }
+    case 'nourrir':{
+      const t=pick(REPAS), n=lvl>=5?4:3, others=shuffle(REPAS.filter(z=>z!==t)).slice(0,n-1);
+      return {type:'choice',prompt:`Que mange ${t.n} ?`,speak:`Que mange ${t.n} ?`,
+        visual:`<div class="bigemo">${t.e}</div>`,
+        choices:shuffle([t,...others]).map(z=>({ok:z===t,html:`<span class="e">${z.fe}</span><span class="cap">${z.f}</span>`}))};
+    }
+    default:return null;
+  }
+}
+/* ===== Langues : vocabulaire (enfants et grandes personnes) =====
+   Enfants : couleurs, animaux, nombres, salutations (LEX).
+   Grandes personnes : verbes, expressions utiles, adjectifs, puis vie professionnelle
+   à partir du niveau 7 (LEX_AV).
+   Aucune traduction n’est inventée sans relecture : ces listes doivent être vérifiées par
+   des locuteurs natifs avant diffusion large. Aucune prononciation n’est inventée : la voix
+   du navigateur lit le mot si une voix correspondante existe, sinon le jeu reste lisible. */
+const LANGS={en:{name:'anglais',bcp:'en-US'},es:{name:'espagnol',bcp:'es-ES'},de:{name:'allemand',bcp:'de-DE'}};
+const LEX=[
+  {c:'couleurs',fr:'rouge',en:'red',es:'rojo',de:'rot',e:'🔴'},
+  {c:'couleurs',fr:'bleu',en:'blue',es:'azul',de:'blau',e:'🔵'},
+  {c:'couleurs',fr:'vert',en:'green',es:'verde',de:'grün',e:'🟢'},
+  {c:'couleurs',fr:'jaune',en:'yellow',es:'amarillo',de:'gelb',e:'🟡'},
+  {c:'couleurs',fr:'noir',en:'black',es:'negro',de:'schwarz',e:'⚫'},
+  {c:'couleurs',fr:'blanc',en:'white',es:'blanco',de:'weiß',e:'⚪'},
+  {c:'couleurs',fr:'orange',en:'orange',es:'naranja',de:'orange',e:'🟠'},
+  {c:'couleurs',fr:'rose',en:'pink',es:'rosa',de:'rosa',e:'🌸'},
+  {c:'couleurs',fr:'marron',en:'brown',es:'marrón',de:'braun',e:'🟤'},
+  {c:'couleurs',fr:'violet',en:'purple',es:'morado',de:'violett',e:'🟣'},
+  {c:'animaux',fr:'chat',en:'cat',es:'gato',de:'Katze',e:'🐱'},
+  {c:'animaux',fr:'chien',en:'dog',es:'perro',de:'Hund',e:'🐶'},
+  {c:'animaux',fr:'vache',en:'cow',es:'vaca',de:'Kuh',e:'🐄'},
+  {c:'animaux',fr:'cheval',en:'horse',es:'caballo',de:'Pferd',e:'🐴'},
+  {c:'animaux',fr:'oiseau',en:'bird',es:'pájaro',de:'Vogel',e:'🐦'},
+  {c:'animaux',fr:'poisson',en:'fish',es:'pez',de:'Fisch',e:'🐟'},
+  {c:'animaux',fr:'lapin',en:'rabbit',es:'conejo',de:'Kaninchen',e:'🐰'},
+  {c:'animaux',fr:'cochon',en:'pig',es:'cerdo',de:'Schwein',e:'🐷'},
+  {c:'animaux',fr:'lion',en:'lion',es:'león',de:'Löwe',e:'🦁'},
+  {c:'animaux',fr:'canard',en:'duck',es:'pato',de:'Ente',e:'🦆'},
+  {c:'nombres',n:1,fr:'un',en:'one',es:'uno',de:'eins'},
+  {c:'nombres',n:2,fr:'deux',en:'two',es:'dos',de:'zwei'},
+  {c:'nombres',n:3,fr:'trois',en:'three',es:'tres',de:'drei'},
+  {c:'nombres',n:4,fr:'quatre',en:'four',es:'cuatro',de:'vier'},
+  {c:'nombres',n:5,fr:'cinq',en:'five',es:'cinco',de:'fünf'},
+  {c:'nombres',n:6,fr:'six',en:'six',es:'seis',de:'sechs'},
+  {c:'nombres',n:7,fr:'sept',en:'seven',es:'siete',de:'sieben'},
+  {c:'nombres',n:8,fr:'huit',en:'eight',es:'ocho',de:'acht'},
+  {c:'nombres',n:9,fr:'neuf',en:'nine',es:'nueve',de:'neun'},
+  {c:'nombres',n:10,fr:'dix',en:'ten',es:'diez',de:'zehn'},
+  {c:'salutations',fr:'bonjour',en:'hello',es:'hola',de:'Hallo',e:'👋'},
+  {c:'salutations',fr:'au revoir',en:'goodbye',es:'adiós',de:'Auf Wiedersehen',e:'👋'},
+  {c:'salutations',fr:'merci',en:'thank you',es:'gracias',de:'Danke',e:'🙏'},
+  {c:'salutations',fr:'bonne nuit',en:'good night',es:'buenas noches',de:'Gute Nacht',e:'🌙'}
+];
+/* Vocabulaire plus exigeant pour les grandes personnes : verbes à l’infinitif,
+   expressions utiles, adjectifs, puis vie professionnelle (niveau 7 et plus). */
+const LEX_AV=[
+  {c:'verbes',fr:'acheter',en:'to buy',es:'comprar',de:'kaufen'},
+  {c:'verbes',fr:'ouvrir',en:'to open',es:'abrir',de:'öffnen'},
+  {c:'verbes',fr:'comprendre',en:'to understand',es:'entender',de:'verstehen'},
+  {c:'verbes',fr:'réserver',en:'to book',es:'reservar',de:'buchen'},
+  {c:'verbes',fr:'envoyer',en:'to send',es:'enviar',de:'senden'},
+  {c:'verbes',fr:'travailler',en:'to work',es:'trabajar',de:'arbeiten'},
+  {c:'verbes',fr:'oublier',en:'to forget',es:'olvidar',de:'vergessen'},
+  {c:'verbes',fr:'prendre',en:'to take',es:'tomar',de:'nehmen'},
+  {c:'expressions',fr:'Je ne sais pas',en:"I don't know",es:'No sé',de:'Ich weiß nicht'},
+  {c:'expressions',fr:'Excusez-moi',en:'excuse me',es:'perdone',de:'Entschuldigung'},
+  {c:'expressions',fr:'À bientôt',en:'see you soon',es:'hasta pronto',de:'bis bald'},
+  {c:'expressions',fr:'S’il vous plaît',en:'please',es:'por favor',de:'bitte'},
+  {c:'expressions',fr:'Où sont les toilettes ?',en:'where are the toilets?',es:'¿dónde están los servicios?',de:'Wo sind die Toiletten?'},
+  {c:'adjectifs',fr:'important',en:'important',es:'importante',de:'wichtig'},
+  {c:'adjectifs',fr:'difficile',en:'difficult',es:'difícil',de:'schwierig'},
+  {c:'adjectifs',fr:'rapide',en:'fast',es:'rápido',de:'schnell'},
+  {c:'adjectifs',fr:'fatigué',en:'tired',es:'cansado',de:'müde'},
+  {c:'adjectifs',fr:'content',en:'happy',es:'contento',de:'glücklich'},
+  {c:'adjectifs',fr:'propre',en:'clean',es:'limpio',de:'sauber'},
+  {c:'adjectifs',fr:'ancien',en:'old',es:'antiguo',de:'alt'},
+  {c:'adjectifs',fr:'cher',en:'expensive',es:'caro',de:'teuer'},
+  {c:'vie-pro',fr:'réunion',en:'meeting',es:'reunión',de:'Besprechung'},
+  {c:'vie-pro',fr:'facture',en:'invoice',es:'factura',de:'Rechnung'},
+  {c:'vie-pro',fr:'salaire',en:'salary',es:'salario',de:'Gehalt'},
+  {c:'vie-pro',fr:'bureau',en:'office',es:'oficina',de:'Büro'},
+  {c:'vie-pro',fr:'entreprise',en:'company',es:'empresa',de:'Unternehmen'},
+  {c:'vie-pro',fr:'contrat',en:'contract',es:'contrato',de:'Vertrag'},
+  {c:'vie-pro',fr:'client',en:'customer',es:'cliente',de:'Kunde'},
+  {c:'vie-pro',fr:'bénéfice',en:'profit',es:'beneficio',de:'Gewinn'}
+];
+const LANG_GAMES={
+  'mots-anglais':{lang:'en'},
+  'mots-espagnol':{lang:'es'},
+  'lang-anglais':{lang:'en',adult:true},
+  'lang-espagnol':{lang:'es',adult:true},
+  'lang-allemand':{lang:'de',adult:true}
+};
+/* Enfants — niveau 1-2 : couleurs et animaux, traduction vers la langue cible.
+   Niveau 3-4 : nombres aussi, et les deux sens au hasard.
+   Niveau 5-8 : salutations aussi, et 4 réponses au lieu de 3.
+   Grandes personnes — LEX_AV : verbes et expressions dès le début, adjectifs ensuite,
+   vie professionnelle à partir du niveau 7. Toujours 4 réponses dès le niveau 5. */
+function makeLangue(gid,lvl){
+  const cfg=LANG_GAMES[gid], L=cfg.lang;
+  const pool=cfg.adult
+    ? LEX_AV.filter(x=>lvl>=7||x.c!=='vie-pro')
+    : LEX.filter(x=>x.c==='couleurs'||x.c==='animaux'||(lvl>=3&&x.c==='nombres')||(lvl>=5&&x.c==='salutations'));
+  const t=pick(pool);
+  const n=lvl>=5?4:3;
+  const others=shuffle(pool.filter(x=>x!==t&&x.c===t.c&&x[L]!==t[L])).slice(0,n-1);
+  const toTarget=lvl<=2||Math.random()<.5;
+  if(toTarget){
+    const q=`Comment dit-on « ${t.fr} » en ${LANGS[L].name} ?`;
+    const vis=t.c==='nombres'?`<div class="grp">${apples(t.n)}</div>`
+      :t.e?`<div class="bigemo">${t.e}</div>`:`<div class="bigword">${t.fr}</div>`;
+    return {type:'choice',praise:`Bravo ! On dit « ${t[L]} ».`,prompt:q,speak:q,visual:vis,
+      choices:txtOpts(t[L],others.map(x=>x[L]))};
+  }
+  return {type:'choice',praise:`Bravo ! ${t[L]} veut dire ${t.fr} !`,
+    prompt:`Que veut dire « ${t[L]} » en français ?`,speak:t[L],speakLang:LANGS[L].bcp,
+    visual:`<div class="bigword">${t[L]}</div>`,
+    choices:txtOpts(t.fr,others.map(x=>x.fr))};
+}
+
+/* ===== Contenus : enfants (découvertes, ville, Afrique), savoirs pratiques, culture et langue =====
+   Faits à relire avant diffusion large (dates, personnes, définitions). */
+
+/* ---- Enfants : banques de questions par thème ---- */
+const KQ_GAMES={
+  'espace-planetes':'espace','espace-corps':'corps','espace-nature':'nature',
+  'ville-metiers':'metiers','ville-transports':'transports','ville-lieux':'lieux',
+  'village-capitales':'capitales','village-nature':'nature-afrique'
+};
+const KQ=[
+  {s:'espace',q:'Quelle planète est la plus proche du Soleil ?',a:'Mercure',w:['Vénus','Mars','la Terre']},
+  {s:'espace',q:'Quelle est la plus grosse planète du système solaire ?',a:'Jupiter',w:['Saturne','la Terre','Mars']},
+  {s:'espace',q:'Combien de planètes compte le système solaire ?',a:'8',w:['7','9','10']},
+  {s:'espace',q:'Quel astre éclaire la Terre pendant le jour ?',a:'le Soleil',w:['la Lune','Mars','Vénus']},
+  {s:'espace',q:'Quel satellite tourne autour de la Terre ?',a:'la Lune',w:['Mars','le Soleil','Vénus']},
+  {s:'espace',q:'Quelle planète est surnommée la planète rouge ?',a:'Mars',w:['Vénus','Jupiter','Neptune']},
+  {s:'corps',q:'Combien de sens l’être humain possède-t-il ?',a:'5',w:['3','4','6']},
+  {s:'corps',q:'Avec quel organe sent-on les odeurs ?',a:'le nez',w:['l’oreille','la bouche','les yeux']},
+  {s:'corps',q:'Avec quel organe entend-on ?',a:'l’oreille',w:['le nez','la main','les yeux']},
+  {s:'corps',q:'Quel organe pompe le sang dans le corps ?',a:'le cœur',w:['le foie','les poumons','le cerveau']},
+  {s:'corps',q:'Combien de pattes a un insecte ?',a:'6',w:['4','8','10']},
+  {s:'corps',q:'Combien de pattes a une araignée ?',a:'8',w:['4','6','10']},
+  {s:'corps',q:'Avec quel organe voit-on ?',a:'les yeux',w:['les oreilles','le nez','la bouche']},
+  {s:'nature',q:'Combien de saisons compte une année ?',a:'4',w:['2','3','5']},
+  {s:'nature',q:'Dans l’ordre des saisons, quelle saison vient après le printemps ?',a:'l’été',w:['l’automne','l’hiver','la rentrée']},
+  {s:'nature',q:'Quel animal pond des œufs ?',a:'la poule',w:['la vache','le chien','le lapin']},
+  {s:'nature',q:'Quel est l’animal le plus rapide de la savane ?',a:'le guépard',w:['le lion','l’éléphant','la girafe']},
+  {s:'nature',q:'Quelle est la plus haute montagne du monde ?',a:'l’Everest',w:['le mont Blanc','le Kilimandjaro','le mont Fuji']},
+  {s:'metiers',q:'Qui soigne les malades ?',a:'le médecin',w:['le boulanger','le pilote','l’instituteur'],e:'🩺'},
+  {s:'metiers',q:'Qui fait le pain ?',a:'le boulanger',w:['le coiffeur','le facteur','le pompier'],e:'🥖'},
+  {s:'metiers',q:'Qui éteint les incendies ?',a:'le pompier',w:['le facteur','le cuisinier','le jardinier'],e:'🚒'},
+  {s:'metiers',q:'Qui distribue le courrier ?',a:'le facteur',w:['le pompier','le pilote','le chauffeur'],e:'📮'},
+  {s:'metiers',q:'Qui pilote un avion ?',a:'le pilote',w:['le mécanicien','le boulanger','le facteur']},
+  {s:'metiers',q:'Qui répare les voitures ?',a:'le mécanicien',w:['le coiffeur','le menuisier','le pompier']},
+  {s:'metiers',q:'Qui enseigne à l’école ?',a:'l’enseignant',w:['le chauffeur','le cuisinier','le facteur']},
+  {s:'transports',q:'Quel moyen de transport roule sur des rails ?',a:'le train',w:['le bateau','le vélo','l’avion'],e:'🚆'},
+  {s:'transports',q:'Quel moyen de transport vole dans le ciel ?',a:'l’avion',w:['le bus','le bateau','le train'],e:'🛫'},
+  {s:'transports',q:'Quel moyen de transport navigue sur l’eau ?',a:'le bateau',w:['le train','le camion','le taxi'],e:'⛵'},
+  {s:'transports',q:'Que demande un feu rouge ?',a:'de s’arrêter',w:['de passer tout de suite','de klaxonner','de tourner à gauche'],e:'🚦'},
+  {s:'lieux',q:'Où achète-t-on du pain ?',a:'à la boulangerie',w:['à la pharmacie','à la bibliothèque','à la poste']},
+  {s:'lieux',q:'Où achète-t-on des médicaments ?',a:'à la pharmacie',w:['à la boulangerie','à la librairie','à la boucherie']},
+  {s:'lieux',q:'Où emprunte-t-on des livres ?',a:'à la bibliothèque',w:['à la mairie','au marché','à la gare']},
+  {s:'lieux',q:'Où envoie-t-on une lettre ?',a:'à la poste',w:['à la mairie','à l’école','à la gare']},
+  {s:'capitales',q:'Quelle est la capitale du Mali ?',a:'Bamako',w:['Niamey','Dakar','Conakry']},
+  {s:'capitales',q:'Quelle est la capitale du Cameroun ?',a:'Yaoundé',w:['Douala','Libreville','Brazzaville']},
+  {s:'capitales',q:'Quelle est la capitale du Kenya ?',a:'Nairobi',w:['Kampala','Addis-Abeba','Kigali']},
+  {s:'capitales',q:'Quelle est la capitale de l’Égypte ?',a:'Le Caire',w:['Alexandrie','Louxor','Khartoum']},
+  {s:'capitales',q:'Quelle est la capitale du Maroc ?',a:'Rabat',w:['Casablanca','Marrakech','Tunis']},
+  {s:'capitales',q:'Quelle est la capitale du Nigeria ?',a:'Abuja',w:['Lagos','Kano','Port-Harcourt']},
+  {s:'capitales',q:'Quelle est la capitale du Ghana ?',a:'Accra',w:['Kumasi','Lomé','Abidjan']},
+  {s:'capitales',q:'Quelle est la capitale de la République démocratique du Congo ?',a:'Kinshasa',w:['Brazzaville','Lubumbashi','Goma']},
+  {s:'capitales',q:'Quelle est la capitale de l’Éthiopie ?',a:'Addis-Abeba',w:['Nairobi','Asmara','Mogadiscio']},
+  {s:'capitales',q:'Quelle est la capitale de la Tunisie ?',a:'Tunis',w:['Alger','Rabat','Tripoli']},
+  {s:'nature-afrique',q:'Quel est le plus grand désert chaud d’Afrique ?',a:'le Sahara',w:['le Kalahari','le Namib','le Danakil']},
+  {s:'nature-afrique',q:'Quel fleuve traverse l’Égypte ?',a:'le Nil',w:['le Congo','le Niger','le Zambèze']},
+  {s:'nature-afrique',q:'Quelle est la plus haute montagne d’Afrique ?',a:'le Kilimandjaro',w:['le mont Kenya','le mont Cameroun','le Ruwenzori']},
+  {s:'nature-afrique',q:'Quel animal a une très longue trompe ?',a:'l’éléphant',w:['la girafe','le rhinocéros','le zèbre'],e:'🐘'},
+  {s:'nature-afrique',q:'Quel animal a des rayures noires et blanches ?',a:'le zèbre',w:['la girafe','le guépard','l’hippopotame'],e:'🦓'},
+  {s:'nature-afrique',q:'Quel animal a un très long cou ?',a:'la girafe',w:['le lion','l’éléphant','le buffle'],e:'🦒'},
+  {s:'nature-afrique',q:'Quelles chutes d’eau se trouvent entre la Zambie et le Zimbabwe ?',a:'les chutes Victoria',w:['les chutes du Niagara','les chutes Iguaçu','les chutes Angel'],e:'💧'}
+];
+
+/* ---- Savoirs pratiques : définitions ---- */
+const DEF_GAMES={'savoirs-metiers':'metiers','savoirs-numerique':'numerique','savoirs-vie':'vie'};
+const DEF=[
+  {s:'metiers',t:'gérant',q:'Quel est le rôle d’un gérant ?',a:'Diriger l’entreprise au quotidien et prendre les décisions de gestion.',near:[]},
+  {s:'metiers',t:'marketeur',q:'Qu’est-ce qu’un marketeur ?',a:'Un professionnel qui conçoit les actions pour faire connaître et vendre un produit ou un service.',near:['marketing']},
+  {s:'metiers',t:'marketing',q:'Qu’est-ce que le marketing ?',a:'L’ensemble des techniques qui étudient les besoins des clients pour mieux vendre une offre.',near:['marketeur']},
+  {s:'metiers',t:'développeur web',q:'Qu’est-ce qu’un développeur web ?',a:'Une personne qui conçoit, écrit et maintient les sites et applications internet.',near:[]},
+  {s:'metiers',t:'comptable',q:'Qu’est-ce qu’un comptable ?',a:'Une personne qui enregistre, contrôle et analyse les opérations financières d’une structure.',near:[]},
+  {s:'metiers',t:'chef de projet',q:'Qu’est-ce qu’un chef de projet ?',a:'Une personne qui planifie un projet, coordonne l’équipe et suit les délais et le budget.',near:[]},
+  {s:'metiers',t:'entrepreneur',q:'Qu’est-ce qu’un entrepreneur ?',a:'Une personne qui crée et développe sa propre activité, en prenant des risques.',near:[]},
+  {s:'numerique',t:'ordinateur',q:'C’est quoi un ordinateur ?',a:'Une machine électronique qui traite des informations selon des programmes.',near:[]},
+  {s:'numerique',t:'logiciel',q:'C’est quoi un logiciel ?',a:'Un ensemble de programmes qui indique à un ordinateur quoi faire.',near:['Windows']},
+  {s:'numerique',t:'Windows',q:'C’est quoi Windows ?',a:'Un système d’exploitation, conçu par Microsoft, qui fait fonctionner un ordinateur.',near:['logiciel']},
+  {s:'numerique',t:'téléphone portable',q:'C’est quoi un téléphone portable ?',a:'Un appareil qui permet d’appeler, d’envoyer des messages et d’accéder à internet.',near:[]},
+  {s:'numerique',t:'internet',q:'C’est quoi internet ?',a:'Un réseau mondial qui relie entre eux des millions d’ordinateurs.',near:[]},
+  {s:'numerique',t:'navigateur web',q:'C’est quoi un navigateur web ?',a:'Un logiciel qui permet d’afficher les sites internet.',near:['logiciel']},
+  {s:'vie',t:'docteur',q:'Dans le domaine de la santé, qu’est-ce qu’un docteur ?',a:'Un médecin, professionnel qui soigne les patients.',near:[]},
+  {s:'vie',t:'paracétamol',q:'C’est quoi le paracétamol ?',a:'Un médicament qui soulage la douleur et fait baisser la fièvre.',near:['antibiotique']},
+  {s:'vie',t:'vaccin',q:'C’est quoi un vaccin ?',a:'Un produit qui prépare l’organisme à se défendre contre une maladie précise.',near:[]},
+  {s:'vie',t:'antibiotique',q:'C’est quoi un antibiotique ?',a:'Un médicament qui combat les infections causées par des bactéries.',near:['paracétamol']},
+  {s:'vie',t:'chirurgie esthétique',q:'C’est quoi une chirurgie esthétique ?',a:'Une chirurgie qui vise à améliorer l’apparence du corps.',near:[]},
+  {s:'vie',t:'maison sur pilotis',q:'C’est quoi une maison sur pilotis ?',a:'Une maison construite sur des poteaux qui la surélèvent au-dessus du sol ou de l’eau.',near:[]}
+];
+
+/* ---- Culture et langue : niveaux avancés (niveau 5 et plus) ---- */
+const GRAMMAR=[
+  {p:'Il faut que tu ___ tes devoirs. (faire)',a:'fasses',w:['fais','feras','ferais']},
+  {p:'Les lettres que j’ai ___ hier sont parties. (écrire)',a:'écrites',w:['écrit','écrire','écrivent']},
+  {p:'Bien qu’il ___ fatigué, il continue. (être)',a:'soit',w:['est','sera','serait']},
+  {p:'Elle s’est ___ les mains avant le repas. (laver)',a:'lavé',w:['lavée','lavés','lavées']},
+  {p:'Dès que tu ___, appelle-moi. (arriver)',a:'arriveras',w:['arrives','arriverais','arrive']},
+  {p:'Je doute qu’il ___ ce soir. (venir)',a:'vienne',w:['vient','viendra','viendrait']},
+  {p:'Les fleurs que nous avons ___ sont fanées. (cueillir)',a:'cueillies',w:['cueillis','cueilli','cueillit']},
+  {p:'Il faut que nous ___ à l’heure. (être)',a:'soyons',w:['sommes','serons','étions']}
+];
+const ORTHO_AV=[
+  ['chrysanthème','crisanthème','chrysantème'],
+  ['accommoder','acommoder','accomoder'],
+  ['nonchalance','nonchallance','nonchalence'],
+  ['essoufflé','essouflé','essoufflet'],
+  ['hiérarchie','hierarchie','hiérarchye'],
+  ['hypocrisie','hipocrisie','hypocricie'],
+  ['occurrence','occurence','ocurrence'],
+  ['irrésistible','irrésistable','irrésistiable'],
+  ['éblouissant','éblouissent','éblouisant'],
+  ['parenthèse','parenthése','parenthèze'],
+  ['restaurant','restaurent','restaurrant'],
+  ['bizarre','bizzare','bisarre']
+];
+const VOCAB_AV=[
+  {p:'Synonyme de « éphémère »',a:'passager',w:['durable','permanent','solide']},
+  {p:'Contraire de « éphémère »',a:'durable',w:['bref','fugace','passager']},
+  {p:'Synonyme de « obstiné »',a:'tenace',w:['flexible','docile','indécis']},
+  {p:'Contraire de « prodigue »',a:'avare',w:['généreux','riche','dépensier']},
+  {p:'Synonyme de « frugal »',a:'sobre',w:['abondant','gourmand','somptueux']},
+  {p:'Contraire de « ostentatoire »',a:'discret',w:['voyant','fastueux','bruyant']},
+  {p:'Synonyme de « conciliant »',a:'accommodant',w:['intransigeant','rigide','orgueilleux']},
+  {p:'Contraire de « intransigeant »',a:'conciliant',w:['sévère','ferme','strict']},
+  {p:'Synonyme de « pérenne »',a:'durable',w:['éphémère','fugace','brusque']},
+  {p:'Contraire de « altruiste »',a:'égoïste',w:['généreux','bienveillant','solidaire']},
+  {p:'Synonyme de « ténébreux »',a:'obscur',w:['lumineux','clair','éclatant']},
+  {p:'Contraire de « mesquin »',a:'généreux',w:['étroit','radin','pingre']},
+  {p:'Synonyme de « éloquent »',a:'convaincant',w:['muet','timide','silencieux']},
+  {p:'Contraire de « indolent »',a:'actif',w:['paresseux','lent','nonchalant']}
+];
+const QUIZ_AV=[
+  {q:'Qui a été le premier président du Gabon ?',a:'Léon M’ba',w:['Omar Bongo','Ali Bongo Ondimba','Paul Biya']},
+  {q:'En quelle année le Gabon a-t-il proclamé son indépendance ?',a:'1960',w:['1958','1962','1965']},
+  {q:'Quel président du Gabon est mort en 2009 ?',a:'Omar Bongo',w:['Léon M’ba','Ali Bongo Ondimba','Denis Sassou Nguesso']},
+  {q:'Qui a été le premier président de la Côte d’Ivoire ?',a:'Félix Houphouët-Boigny',w:['Henri Konan Bédié','Laurent Gbagbo','Alassane Ouattara']},
+  {q:'En quelle année la Côte d’Ivoire a-t-elle proclamé son indépendance ?',a:'1960',w:['1958','1962','1965']},
+  {q:'Qui a été le premier président du Ghana ?',a:'Kwame Nkrumah',w:['Jerry Rawlings','Kofi Annan','Nelson Mandela']},
+  {q:'En quelle année le Ghana est-il devenu indépendant ?',a:'1957',w:['1960','1954','1962']},
+  {q:'Qui a été le premier président du Sénégal ?',a:'Léopold Sédar Senghor',w:['Abdou Diouf','Abdoulaye Wade','Mamadou Dia']},
+  {q:'Qui a été le premier président du Mali ?',a:'Modibo Keïta',w:['Moussa Traoré','Amadou Toumani Touré','Alpha Oumar Konaré']},
+  {q:'Qui a été le premier président du Congo-Brazzaville ?',a:'Fulbert Youlou',w:['Marien Ngouabi','Denis Sassou Nguesso','Pascal Lissouba']},
+  {q:'En quelle année la Guinée a-t-elle proclamé son indépendance ?',a:'1958',w:['1960','1957','1962']},
+  {q:'En quelle année l’Algérie a-t-elle obtenu son indépendance ?',a:'1962',w:['1956','1960','1958']},
+  {q:'En quelle année le Maroc a-t-il obtenu son indépendance ?',a:'1956',w:['1960','1952','1962']},
+  {q:'En quelle année l’Organisation de l’unité africaine (OUA) a-t-elle été fondée ?',a:'1963',w:['1960','1957','1970']},
+  {q:'Où se trouve le siège de l’Union africaine ?',a:'Addis-Abeba',w:['Nairobi','Kigali','Dakar']},
+  {q:'Dans quel pays se trouvent les pyramides de Gizeh ?',a:'L’Égypte',w:['Le Maroc','La Libye','L’Éthiopie']},
+  {q:'Qui a écrit « Le Monde s’effondre » ?',a:'Chinua Achebe',w:['Wole Soyinka','Ben Okri','Amos Tutuola']},
+  {q:'Qui a écrit « Une si longue lettre » ?',a:'Mariama Bâ',w:['Aminata Sow Fall','Ken Bugul','Calixthe Beyala']},
+  {q:'Combien de côtés a un décagone ?',a:'10',w:['8','9','12']},
+  {q:'Quel est le symbole chimique du sodium ?',a:'Na',w:['So','Sd','Sn']},
+  {q:'Quelle est la formule chimique de l’eau ?',a:'H2O',w:['CO2','O2','H2O2']},
+  {q:'Quel est le plus grand désert chaud du monde ?',a:'le Sahara',w:['le Gobi','le Kalahari','le Namib']}
+];
+const INTRUS_AV=[
+  {items:['baleine','dauphin','requin','phoque'],odd:'requin'},
+  {items:['Seine','Loire','Amazone','Sahara'],odd:'Sahara'},
+  {items:['fémur','tibia','radius','aorte'],odd:'aorte'},
+  {items:['oxygène','azote','hélium','eau'],odd:'eau'},
+  {items:['cuivre','fer','aluminium','bois'],odd:'bois'},
+  {items:['cumulus','cirrus','stratus','brise'],odd:'brise'},
+  {items:[11,13,15,17],odd:15},
+  {items:[4,9,16,20],odd:20},
+  {items:['triangle','carré','pentagone','cercle'],odd:'cercle'},
+  {items:['ballon','ordinateur','tablette','smartphone'],odd:'ballon'},
+  {items:['Bamako','Kigali','Yaoundé','Nil'],odd:'Nil'},
+  {items:['tibia','poumon','estomac','rein'],odd:'tibia'}
+];
+/* Analogies et raisonnements (niveau 5 et plus) */
+const ANAL=[
+  {q:'Un livre sert à lire. Un couteau sert à … ?',a:'couper',w:['laver','dormir','marcher']},
+  {q:'Un médecin soigne. Un professeur … ?',a:'enseigne',w:['construit','conduit','cuisine']},
+  {q:'Un pilote conduit un avion. Un chauffeur conduit … ?',a:'une voiture',w:['un avion','un navire','une fusée']},
+  {q:'Un thermomètre mesure la température. Une balance mesure … ?',a:'le poids',w:['la distance','la vitesse','le temps']},
+  {q:'Une bibliothèque contient des livres. Une pharmacie contient … ?',a:'des médicaments',w:['des tableaux','des légumes','des outils']}
+];
+const SYLL=[
+  {q:'Tous les mammifères respirent de l’air. Les baleines sont des mammifères. Que peut-on en conclure ?',a:'Les baleines respirent de l’air.',w:['Les poissons sont des mammifères.','Aucune baleine ne respire.','Les baleines vivent sur la terre ferme.']},
+  {q:'Si une figure a trois côtés, c’est un triangle. Cette figure a trois côtés. Que peut-on conclure ?',a:'C’est un triangle.',w:['C’est un carré.','C’est un cercle.','Elle a quatre angles droits.']},
+  {q:'S’il pleut, la route est mouillée. Il pleut. Que peut-on conclure ?',a:'La route est mouillée.',w:['La route est sèche.','Il ne pleut pas.','La route est gelée.']},
+  {q:'Tous les élèves de cette classe ont un cahier. Léa est élève de cette classe. Que peut-on conclure ?',a:'Léa a un cahier.',w:['Léa n’a pas de cahier.','Léa est professeure.','Cette classe n’a pas de cahier.']}
+];
+
+/* ---- Générateurs de questions pour ces contenus ---- */
+function makeKidQuiz(gid,lvl){
+  const pool=KQ.filter(x=>x.s===KQ_GAMES[gid]);
+  const t=pick(pool), n=lvl>=5?4:3;
+  return {type:'choice',praise:`Bravo ! La bonne réponse : ${t.a}.`,prompt:t.q,speak:t.q,
+    visual:t.e?`<div class="bigemo">${t.e}</div>`:'',choices:txtOpts(t.a,t.w.slice(0,n-1))};
+}
+function makeDefinition(gid,lvl){
+  const s=DEF_GAMES[gid];
+  const pool=DEF.filter(x=>x.s===s);
+  const t=pick(pool), n=lvl>=5?4:3;
+  if(!(lvl>=5&&Math.random()<.5)){
+    const others=shuffle(pool.filter(x=>x!==t&&!t.near.includes(x.t))).slice(0,n-1).map(x=>x.a);
+    return {type:'choice',praise:`Bravo ! Tu connais bien « ${t.t} ».`,prompt:t.q,speak:t.q,visual:'',choices:txtOpts(t.a,others)};
+  }
+  const others=shuffle(pool.filter(x=>x!==t)).slice(0,n-1).map(x=>x.t);
+  const q='Quel mot correspond à cette définition ?';
+  return {type:'choice',praise:`Bravo ! C’est « ${t.t} ».`,prompt:q,speak:q,
+    visual:`<div class="card"><small>${t.a}</small></div>`,choices:txtOpts(t.t,others)};
+}
+
+/* ===== Savoirs pratiques et culture générale (grandes personnes) =====
+   Définitions de métiers, de gestion, d’emploi et de santé ; questions de culture générale
+   de niveau terminale et licence. Chaque sujet compte au moins 4 entrées pour le tirage.
+   À relire avant diffusion : dates, personnes, définitions et sigles. */
+
+const DEF_PLUS=[
+  /* gestion et comptabilité */
+  {s:'gestion',t:'facture',q:'C’est quoi une facture ?',a:'Un document qui indique ce qui a été vendu, en quelle quantité et à quel prix, et qui demande le paiement.',near:['devis']},
+  {s:'gestion',t:'devis',q:'C’est quoi un devis ?',a:'Une proposition écrite de prix pour un travail ou un produit, remise avant la commande.',near:['facture']},
+  {s:'gestion',t:'TVA',q:'C’est quoi la TVA ?',a:'La taxe sur la valeur ajoutée : une taxe sur la consommation, collectée par les entreprises pour l’État.',near:['impôt sur le revenu']},
+  {s:'gestion',t:'impôt sur le revenu',q:'C’est quoi l’impôt sur le revenu ?',a:'Un impôt payé par les personnes sur ce qu’elles gagnent.',near:['TVA']},
+  {s:'gestion',t:'chiffre d’affaires',q:'C’est quoi le chiffre d’affaires d’une entreprise ?',a:'Le total des ventes de biens ou de services réalisées pendant une période.',near:['bénéfice']},
+  {s:'gestion',t:'bénéfice',q:'C’est quoi le bénéfice d’une entreprise ?',a:'Ce qui reste du chiffre d’affaires après avoir payé toutes les charges.',near:['chiffre d’affaires']},
+  {s:'gestion',t:'bilan comptable',q:'C’est quoi un bilan comptable ?',a:'Un document qui montre, à une date donnée, ce que l’entreprise possède et ce qu’elle doit.',near:['compte de résultat']},
+  {s:'gestion',t:'compte de résultat',q:'C’est quoi un compte de résultat ?',a:'Un état qui présente les produits et les charges d’une période, pour calculer le bénéfice ou la perte.',near:['bilan comptable']},
+  {s:'gestion',t:'trésorerie',q:'C’est quoi la trésorerie d’une entreprise ?',a:'L’argent disponible tout de suite, sur les comptes bancaires et en caisse.',near:[]},
+  {s:'gestion',t:'budget',q:'C’est quoi un budget ?',a:'Un plan chiffré des recettes et des dépenses prévues pour une période.',near:[]},
+  {s:'gestion',t:'audit',q:'C’est quoi un audit ?',a:'Un examen indépendant et méthodique des comptes ou des processus d’une organisation.',near:[]},
+  {s:'gestion',t:'business plan',q:'C’est quoi un business plan ?',a:'Un document qui présente un projet d’entreprise, son marché, ses moyens et ses prévisions financières.',near:[]},
+  {s:'gestion',t:'stock',q:'C’est quoi un stock ?',a:'L’ensemble des marchandises ou des matières qu’une entreprise garde pour vendre ou produire.',near:[]},
+  {s:'gestion',t:'contrôleur de gestion',q:'Qu’est-ce qu’un contrôleur de gestion ?',a:'Un professionnel qui analyse les coûts et les résultats pour aider à prendre des décisions chiffrées.',near:['comptable']},
+  {s:'gestion',t:'analyste financier',q:'Qu’est-ce qu’un analyste financier ?',a:'Un professionnel qui étudie les comptes et les marchés pour évaluer la santé financière d’une entreprise.',near:[]},
+
+  /* métiers */
+  {s:'metiers',t:'avocat',q:'Qu’est-ce qu’un avocat ?',a:'Un professionnel du droit qui conseille et défend ses clients, notamment devant les tribunaux.',near:['notaire']},
+  {s:'metiers',t:'notaire',q:'Qu’est-ce qu’un notaire ?',a:'Un officier public qui rédige et authentifie certains actes, comme les ventes de biens immobiliers.',near:['avocat']},
+  {s:'metiers',t:'architecte',q:'Qu’est-ce qu’un architecte ?',a:'Un professionnel qui conçoit des bâtiments et suit leur réalisation.',near:[]},
+  {s:'metiers',t:'pharmacien',q:'Qu’est-ce qu’un pharmacien ?',a:'Un professionnel de santé qui prépare et délivre les médicaments et conseille les patients.',near:['docteur']},
+  {s:'metiers',t:'infirmier',q:'Qu’est-ce qu’un infirmier ?',a:'Un professionnel de santé qui soigne les patients sur prescription médicale et assure leur suivi.',near:['docteur']},
+  {s:'metiers',t:'agronome',q:'Qu’est-ce qu’un agronome ?',a:'Un spécialiste de l’agriculture qui étudie les cultures et améliore les méthodes de production.',near:[]},
+  {s:'metiers',t:'logisticien',q:'Qu’est-ce qu’un logisticien ?',a:'Un professionnel qui organise le stockage, le transport et la distribution des marchandises.',near:[]},
+  {s:'metiers',t:'commercial',q:'Qu’est-ce qu’un commercial ?',a:'Un professionnel qui prospecte des clients et vend les produits ou services de son entreprise.',near:['marketeur']},
+  {s:'metiers',t:'community manager',q:'Qu’est-ce qu’un community manager ?',a:'Un professionnel qui anime la présence d’une marque sur les réseaux sociaux.',near:[]},
+
+  /* numérique */
+  {s:'numerique',t:'base de données',q:'C’est quoi une base de données ?',a:'Un ensemble d’informations organisées et stockées pour être consultées et mises à jour facilement.',near:['logiciel']},
+  {s:'numerique',t:'cybersécurité',q:'C’est quoi la cybersécurité ?',a:'L’ensemble des moyens qui protègent les systèmes informatiques et les données contre les attaques.',near:['phishing']},
+  {s:'numerique',t:'phishing',q:'C’est quoi le phishing ?',a:'Une fraude par message ou faux site, qui cherche à voler des mots de passe ou des données bancaires.',near:['cybersécurité']},
+  {s:'numerique',t:'cloud',q:'C’est quoi le cloud ?',a:'Des serveurs distants, accessibles par internet, qui stockent des données ou font tourner des logiciels.',near:[]},
+  {s:'numerique',t:'algorithme',q:'C’est quoi un algorithme ?',a:'Une suite d’instructions précises et ordonnées qui permet de résoudre un problème.',near:[]},
+  {s:'numerique',t:'application mobile',q:'C’est quoi une application mobile ?',a:'Un logiciel conçu pour fonctionner sur un téléphone ou une tablette.',near:['logiciel']},
+  {s:'numerique',t:'adresse IP',q:'C’est quoi une adresse IP ?',a:'Un numéro qui identifie un appareil sur un réseau informatique.',near:[]},
+  {s:'numerique',t:'mémoire vive',q:'C’est quoi la mémoire vive (RAM) ?',a:'La mémoire qui garde temporairement les données utilisées pendant que l’ordinateur fonctionne.',near:['disque dur']},
+  {s:'numerique',t:'disque dur',q:'C’est quoi un disque dur ?',a:'Un support qui conserve les fichiers durablement, même lorsque l’ordinateur est éteint.',near:['mémoire vive']},
+  {s:'numerique',t:'sauvegarde',q:'C’est quoi une sauvegarde informatique ?',a:'Une copie de données conservée ailleurs, pour les restaurer en cas de perte ou de panne.',near:[]},
+
+  /* emploi et formation */
+  {s:'travail',t:'CV',q:'C’est quoi un CV ?',a:'Un document qui résume le parcours, les diplômes, les compétences et les expériences d’une personne.',near:['lettre de motivation']},
+  {s:'travail',t:'lettre de motivation',q:'C’est quoi une lettre de motivation ?',a:'Un courrier dans lequel le candidat explique pourquoi il veut le poste et ce qu’il peut apporter.',near:['CV']},
+  {s:'travail',t:'entretien d’embauche',q:'C’est quoi un entretien d’embauche ?',a:'Une rencontre entre un candidat et un recruteur, pour évaluer sa candidature.',near:[]},
+  {s:'travail',t:'période d’essai',q:'C’est quoi une période d’essai ?',a:'Le début d’un contrat pendant lequel l’employeur et le salarié peuvent se séparer plus facilement.',near:[]},
+  {s:'travail',t:'CDI',q:'C’est quoi un CDI ?',a:'Un contrat de travail sans date de fin prévue.',near:['CDD']},
+  {s:'travail',t:'CDD',q:'C’est quoi un CDD ?',a:'Un contrat de travail qui prend fin à une date fixée ou à la fin d’une mission précise.',near:['CDI']},
+  {s:'travail',t:'stage',q:'C’est quoi un stage ?',a:'Une période de formation pratique en entreprise, encadrée par une convention.',near:[]},
+  {s:'travail',t:'licence',q:'C’est quoi une licence, en tant que diplôme ?',a:'Un diplôme universitaire obtenu après trois années d’études supérieures, soit bac + 3.',near:['master']},
+  {s:'travail',t:'master',q:'C’est quoi un master, en tant que diplôme ?',a:'Un diplôme universitaire obtenu après cinq années d’études supérieures, soit bac + 5.',near:['licence']},
+  {s:'travail',t:'ressources humaines',q:'C’est quoi le service des ressources humaines ?',a:'Le service qui gère le recrutement, la paie, la formation et la vie du personnel.',near:[]},
+  {s:'travail',t:'télétravail',q:'C’est quoi le télétravail ?',a:'Le fait de travailler à distance, souvent depuis son domicile, grâce aux outils numériques.',near:[]},
+  {s:'travail',t:'préavis',q:'C’est quoi un préavis ?',a:'La période à respecter avant la fin effective d’un contrat de travail, après l’annonce de son arrêt.',near:[]},
+  {s:'travail',t:'salaire brut',q:'C’est quoi le salaire brut ?',a:'Le salaire avant déduction des cotisations sociales et des impôts.',near:['salaire net']},
+  {s:'travail',t:'salaire net',q:'C’est quoi le salaire net ?',a:'Le salaire qui reste après déduction des cotisations sociales et des impôts.',near:['salaire brut']},
+
+  /* santé et vie courante */
+  {s:'vie',t:'hypertension',q:'C’est quoi l’hypertension ?',a:'Une pression du sang trop élevée dans les artères, qui fatigue le cœur et les vaisseaux.',near:[]},
+  {s:'vie',t:'diabète',q:'C’est quoi le diabète ?',a:'Une maladie chronique dans laquelle le taux de sucre dans le sang reste trop élevé.',near:[]},
+  {s:'vie',t:'assurance maladie',q:'C’est quoi l’assurance maladie ?',a:'Un système qui rembourse une partie des frais de soins médicaux.',near:['mutuelle']},
+  {s:'vie',t:'mutuelle',q:'C’est quoi une mutuelle ?',a:'Une assurance complémentaire qui rembourse une partie des frais de santé non couverts par l’assurance maladie.',near:['assurance maladie']},
+  {s:'vie',t:'épidémie',q:'C’est quoi une épidémie ?',a:'La propagation rapide d’une maladie qui touche un grand nombre de personnes dans une région.',near:[]},
+  {s:'vie',t:'médicament générique',q:'C’est quoi un médicament générique ?',a:'Un médicament qui contient la même substance active qu’un médicament de référence, après la fin du brevet.',near:[]}
+];
+DEF.push(...DEF_PLUS);
+Object.assign(DEF_GAMES,{'savoirs-gestion':'gestion','savoirs-travail':'travail'});
+
+/* ---- Culture générale de niveau terminale et licence ---- */
+const CULT_GAMES={
+  'culture-histoire':'histoire','culture-geo':'geo','culture-sciences':'sciences',
+  'culture-lettres':'lettres','culture-institutions':'institutions'
+};
+const CULT=[
+  /* histoire */
+  {s:'histoire',q:'En quelle année a commencé la Première Guerre mondiale ?',a:'1914',w:['1912','1918','1939']},
+  {s:'histoire',q:'En quelle année s’est terminée la Seconde Guerre mondiale ?',a:'1945',w:['1944','1946','1939']},
+  {s:'histoire',q:'En quelle année a eu lieu la prise de la Bastille ?',a:'1789',w:['1792','1804','1815']},
+  {s:'histoire',q:'En quelle année le mur de Berlin est-il tombé ?',a:'1989',w:['1979','1990','1991']},
+  {s:'histoire',q:'En quelle année l’Organisation des Nations unies a-t-elle été créée ?',a:'1945',w:['1919','1948','1950']},
+  {s:'histoire',q:'En quelle année la Déclaration universelle des droits de l’homme a-t-elle été adoptée ?',a:'1948',w:['1945','1950','1789']},
+  {s:'histoire',q:'Qui a été le premier homme à marcher sur la Lune ?',a:'Neil Armstrong',w:['Youri Gagarine','John Glenn','Thomas Pesquet']},
+  {s:'histoire',q:'Quel traité a mis fin à la guerre entre les Alliés et l’Allemagne en 1919 ?',a:'le traité de Versailles',w:['le traité de Rome','le traité de Westphalie','le traité de Maastricht']},
+  {s:'histoire',q:'Quel empereur français a été vaincu à Waterloo en 1815 ?',a:'Napoléon Ier',w:['Louis XVIII','Charles X','Napoléon III']},
+  {s:'histoire',q:'Qui était roi de France au moment de la Révolution française ?',a:'Louis XVI',w:['Louis XIV','Louis XVIII','Charles X']},
+  {s:'histoire',q:'En quelle année s’est tenue la conférence de Bandung, qui a réuni des pays d’Asie et d’Afrique ?',a:'1955',w:['1950','1960','1963']},
+  {s:'histoire',q:'En quelle année Nelson Mandela est-il devenu président d’Afrique du Sud ?',a:'1994',w:['1990','1996','2000']},
+  {s:'histoire',q:'En quelle année l’Union africaine a-t-elle succédé à l’Organisation de l’unité africaine ?',a:'2002',w:['1963','1975','1990']},
+  {s:'histoire',q:'En quelle année la CEDEAO a-t-elle été créée ?',a:'1975',w:['1963','1980','1994']},
+  {s:'histoire',q:'Quel pays d’Afrique subsaharienne a obtenu son indépendance en premier, en 1957 ?',a:'le Ghana',w:['le Sénégal','la Côte d’Ivoire','le Mali']},
+  {s:'histoire',q:'Quelle année est appelée « l’année de l’Afrique », en raison de nombreuses indépendances ?',a:'1960',w:['1957','1963','1975']},
+
+  /* géographie */
+  {s:'geo',q:'Quelle est la capitale de l’Australie ?',a:'Canberra',w:['Sydney','Melbourne','Auckland']},
+  {s:'geo',q:'Quelle est la capitale du Canada ?',a:'Ottawa',w:['Toronto','Montréal','Vancouver']},
+  {s:'geo',q:'Quelle est la capitale du Brésil ?',a:'Brasília',w:['Rio de Janeiro','São Paulo','Buenos Aires']},
+  {s:'geo',q:'Quel est le plus haut sommet du monde ?',a:'l’Everest',w:['le K2','le mont Blanc','le Kilimandjaro']},
+  {s:'geo',q:'Quel est le plus vaste océan du monde ?',a:'le Pacifique',w:['l’Atlantique','l’océan Indien','l’océan Arctique']},
+  {s:'geo',q:'Quel fleuve traverse Paris ?',a:'la Seine',w:['la Loire','le Rhône','la Garonne']},
+  {s:'geo',q:'Quel fleuve traverse Kinshasa ?',a:'le Congo',w:['le Niger','le Zambèze','le Nil']},
+  {s:'geo',q:'Quel est le pays le plus peuplé d’Afrique ?',a:'le Nigeria',w:['l’Éthiopie','l’Égypte','la République démocratique du Congo']},
+  {s:'geo',q:'Quel est le plus grand pays d’Afrique par sa superficie ?',a:'l’Algérie',w:['le Soudan','la République démocratique du Congo','la Libye']},
+  {s:'geo',q:'Quel est le plus grand lac d’Afrique ?',a:'le lac Victoria',w:['le lac Tanganyika','le lac Malawi','le lac Tchad']},
+  {s:'geo',q:'Lequel de ces pays n’a pas d’accès à la mer ?',a:'le Tchad',w:['le Gabon','le Cameroun','le Sénégal']},
+  {s:'geo',q:'Sur quel continent se trouve le pôle Sud ?',a:'l’Antarctique',w:['l’Asie','l’Amérique du Sud','l’Océanie']},
+  {s:'geo',q:'Quelle est la capitale de la Suisse ?',a:'Berne',w:['Zurich','Genève','Bâle']},
+
+  /* sciences */
+  {s:'sciences',q:'Quel organe filtre le sang pour fabriquer l’urine ?',a:'les reins',w:['les poumons','le cœur','l’estomac']},
+  {s:'sciences',q:'Quel est le principal gaz de l’air que nous respirons ?',a:'l’azote',w:['l’oxygène','le dioxyde de carbone','l’hélium']},
+  {s:'sciences',q:'Quelle est la forme de la molécule d’ADN ?',a:'une double hélice',w:['une sphère','un cube','une pyramide']},
+  {s:'sciences',q:'Quelle est l’unité de mesure de la force ?',a:'le newton',w:['le joule','le watt','le pascal']},
+  {s:'sciences',q:'Quelle est l’unité de mesure de l’intensité du courant électrique ?',a:'l’ampère',w:['le volt','l’ohm','le watt']},
+  {s:'sciences',q:'Combien de chromosomes possède une cellule humaine normale ?',a:'46',w:['23','44','48']},
+  {s:'sciences',q:'Quel est le symbole chimique du fer ?',a:'Fe',w:['Fi','F','Ir']},
+  {s:'sciences',q:'Quelle est la formule chimique du sel de cuisine ?',a:'NaCl',w:['KCl','H2SO4','CO2']},
+  {s:'sciences',q:'Quelle particule porte une charge électrique négative dans un atome ?',a:'l’électron',w:['le proton','le neutron','le photon']},
+  {s:'sciences',q:'Quelle est la vitesse approximative de la lumière dans le vide ?',a:'300 000 km/s',w:['3 000 km/s','30 000 km/s','3 000 000 km/s']},
+  {s:'sciences',q:'Quel est le symbole chimique de l’or ?',a:'Au',w:['Or','Ag','Go']},
+
+  /* littérature et arts */
+  {s:'lettres',q:'Qui a écrit L’Étranger ?',a:'Albert Camus',w:['Jean-Paul Sartre','Marcel Proust','Victor Hugo']},
+  {s:'lettres',q:'Qui a écrit Les Misérables ?',a:'Victor Hugo',w:['Émile Zola','Honoré de Balzac','Molière']},
+  {s:'lettres',q:'Qui a écrit Germinal ?',a:'Émile Zola',w:['Gustave Flaubert','Guy de Maupassant','Stendhal']},
+  {s:'lettres',q:'Qui a écrit Le Malade imaginaire ?',a:'Molière',w:['Racine','Corneille','La Fontaine']},
+  {s:'lettres',q:'Qui a écrit Cahier d’un retour au pays natal ?',a:'Aimé Césaire',w:['Léopold Sédar Senghor','Frantz Fanon','Léon-Gontran Damas']},
+  {s:'lettres',q:'Qui a écrit Les Soleils des indépendances ?',a:'Ahmadou Kourouma',w:['Amadou Hampâté Bâ','Ousmane Sembène','Tierno Monénembo']},
+  {s:'lettres',q:'Qui a écrit Le Petit Prince ?',a:'Antoine de Saint-Exupéry',w:['Jules Verne','Jean de La Fontaine','Alexandre Dumas']},
+  {s:'lettres',q:'Qui a peint La Joconde ?',a:'Léonard de Vinci',w:['Michel-Ange','Raphaël','Botticelli']},
+  {s:'lettres',q:'Qui a peint Guernica ?',a:'Pablo Picasso',w:['Salvador Dalí','Claude Monet','Vincent van Gogh']},
+  {s:'lettres',q:'Qui a écrit la formule « Je pense, donc je suis » ?',a:'Descartes',w:['Pascal','Voltaire','Rousseau']},
+  {s:'lettres',q:'Qui a écrit Du contrat social ?',a:'Jean-Jacques Rousseau',w:['Montesquieu','Diderot','Voltaire']},
+  {s:'lettres',q:'Qui a écrit L’Esprit des lois ?',a:'Montesquieu',w:['Rousseau','Voltaire','Hobbes']},
+  {s:'lettres',q:'Quel compositeur a écrit la Neuvième Symphonie, dite « Ode à la joie » ?',a:'Beethoven',w:['Mozart','Bach','Chopin']},
+  {s:'lettres',q:'Quel compositeur a écrit Les Quatre Saisons ?',a:'Vivaldi',w:['Bach','Haendel','Haydn']},
+
+  /* institutions et économie */
+  {s:'institutions',q:'Quel organisme prête aux États en difficulté et veille à la stabilité monétaire mondiale ?',a:'le FMI',w:['l’OMC','l’OMS','l’UNESCO']},
+  {s:'institutions',q:'Quel sigle désigne l’organisation mondiale chargée de la santé ?',a:'l’OMS',w:['l’OMC','l’OIT','l’UNESCO']},
+  {s:'institutions',q:'Quel indicateur mesure la richesse produite dans un pays pendant une année ?',a:'le PIB',w:['l’IDH','l’IPC','le SMIG']},
+  {s:'institutions',q:'Que signifie le sigle TVA ?',a:'la taxe sur la valeur ajoutée',w:['la taxe sur les véhicules','la taxe sur les voyages aériens','la taxe de vente annuelle']},
+  {s:'institutions',q:'Comment appelle-t-on une hausse générale et durable des prix ?',a:'l’inflation',w:['la déflation','la récession','le chômage']},
+  {s:'institutions',q:'Quelle organisation régit les règles du commerce international ?',a:'l’OMC',w:['le FMI','l’OCDE','l’ONU']},
+  {s:'institutions',q:'Où se trouve le siège de l’Organisation des Nations unies ?',a:'à New York',w:['à Genève','à Paris','à Bruxelles']},
+  {s:'institutions',q:'Quel organe de l’ONU est chargé du maintien de la paix et de la sécurité internationales ?',a:'le Conseil de sécurité',w:['l’Assemblée générale','le Conseil économique et social','la Cour pénale internationale']},
+  {s:'institutions',q:'Comment appelle-t-on la répartition du pouvoir entre exécutif, législatif et judiciaire ?',a:'la séparation des pouvoirs',w:['la monarchie absolue','le fédéralisme','le suffrage censitaire']}
+];
+
+function makeCulture(gid,lvl){
+  const s=CULT_GAMES[gid];
+  const pool=CULT.filter(x=>x.s===s);
+  const t=pick(pool), n=lvl>=5?4:3;
+  return {type:'choice',praise:`Bravo ! La bonne réponse : ${t.a}.`,prompt:t.q,speak:t.q,visual:'',
+    choices:txtOpts(t.a,t.w.slice(0,n-1))};
+}
+
+/* ===== Compléments pour les grandes personnes : langues, grammaire, orthographe,
+   vocabulaire, intrus et raisonnement. Les traductions doivent être vérifiées par des
+   locuteurs natifs avant diffusion large (voir le cahier des charges). */
+
+/* ---- Langues : verbes, expressions, adjectifs et vocabulaire de la vie courante ---- */
+LEX_AV.push(
+  {c:'verbes',fr:'payer',en:'to pay',es:'pagar',de:'bezahlen'},
+  {c:'verbes',fr:'signer',en:'to sign',es:'firmar',de:'unterschreiben'},
+  {c:'verbes',fr:'vendre',en:'to sell',es:'vender',de:'verkaufen'},
+  {c:'verbes',fr:'louer',en:'to rent',es:'alquilar',de:'mieten'},
+  {c:'verbes',fr:'partir',en:'to leave',es:'salir',de:'abreisen'},
+  {c:'adjectifs',fr:'lent',en:'slow',es:'lento',de:'langsam'},
+  {c:'adjectifs',fr:'gentil',en:'kind',es:'amable',de:'nett'},
+  {c:'adjectifs',fr:'malade',en:'sick',es:'enfermo',de:'krank'},
+  {c:'adjectifs',fr:'sûr',en:'safe',es:'seguro',de:'sicher'},
+  {c:'voyage',fr:'aéroport',en:'airport',es:'aeropuerto',de:'Flughafen'},
+  {c:'voyage',fr:'billet',en:'ticket',es:'billete',de:'Fahrkarte'},
+  {c:'voyage',fr:'passeport',en:'passport',es:'pasaporte',de:'Reisepass'},
+  {c:'voyage',fr:'gare',en:'train station',es:'estación',de:'Bahnhof'},
+  {c:'voyage',fr:'réservation',en:'reservation',es:'reserva',de:'Reservierung'},
+  {c:'sante',fr:'pharmacie',en:'pharmacy',es:'farmacia',de:'Apotheke'},
+  {c:'sante',fr:'médecin',en:'doctor',es:'médico',de:'Arzt'},
+  {c:'sante',fr:'fièvre',en:'fever',es:'fiebre',de:'Fieber'},
+  {c:'sante',fr:'mal de tête',en:'headache',es:'dolor de cabeza',de:'Kopfschmerzen'},
+  {c:'sante',fr:'urgence',en:'emergency',es:'emergencia',de:'Notfall'},
+  {c:'administration',fr:'document',en:'document',es:'documento',de:'Dokument'},
+  {c:'administration',fr:'demande',en:'application',es:'solicitud',de:'Antrag'},
+  {c:'administration',fr:'signature',en:'signature',es:'firma',de:'Unterschrift'},
+  {c:'administration',fr:'justificatif',en:'proof',es:'comprobante',de:'Nachweis'},
+  {c:'administration',fr:'formulaire',en:'form',es:'formulario',de:'Formular'}
+);
+
+/* ---- Grammaire : accords, auxiliaires, homophones, subjonctif ---- */
+GRAMMAR.push(
+  {p:'Elles se sont ___ à la sortie du marché. (rencontrer)',a:'rencontrées',w:['rencontré','rencontrés','rencontrée']},
+  {p:'Ils ___ très tard hier soir. (rentrer)',a:'sont rentrés',w:['ont rentré','sont rentrées','ont rentrés']},
+  {p:'___ livre est sur la table. (Ce / Se)',a:'Ce',w:['Se','Ceux','Ces']},
+  {p:'Il ___ réussi son examen avec mention. (a / à)',a:'a',w:['à','as','sa']},
+  {p:'Nous irons ___ Abidjan la semaine prochaine. (à / a)',a:'à',w:['a','as','sa']},
+  {p:'Tu ___ beaucoup progressé ce trimestre. (as / a)',a:'as',w:['a','à','sa']},
+  {p:'Il faut que vous ___ ce document avant vendredi. (signer)',a:'signiez',w:['signez','signerez','signeriez']},
+  {p:'Il faut que nous ___ un accord avant la réunion. (conclure)',a:'concluions',w:['concluons','conclurons','conclurions']},
+  {p:'Les dossiers que tu m’as ___ sont complets. (envoyer)',a:'envoyés',w:['envoyé','envoyée','envoyées']},
+  {p:'Dès qu’elle ___ les résultats, elle nous appellera. (recevoir)',a:'recevra',w:['reçoit','recevrait','reçoive']},
+  {p:'Bien que la réunion ___ longue, elle a été utile. (être)',a:'ait été',w:['a été','aurait été','sera']},
+  {p:'Le travail que nous avons ___ est terminé. (faire)',a:'fait',w:['faite','faits','faites']}
+);
+
+/* ---- Orthographe ---- */
+ORTHO_AV.push(
+  ['éléphant','éléfant','éléphent'],
+  ['rythme','rithme','rythmme'],
+  ['aubergine','aubergyne','ôbergine'],
+  ['dorénavant','dorénavent','dorenavant'],
+  ['intelligence','inteligence','intelligance'],
+  ['nécessaire','nécessère','necessaire'],
+  ['souffrance','soufrance','souffrence'],
+  ['professeur','profeseur','profésseur'],
+  ['exceptionnel','éxceptionnel','exeptionnel'],
+  ['cauchemar','cauchemard','cochemar'],
+  ['abricot','abricô','abrico']
+);
+
+/* ---- Vocabulaire : synonymes et contraires ---- */
+VOCAB_AV.push(
+  {p:'Synonyme de « véloce »',a:'rapide',w:['lent','paresseux','immobile']},
+  {p:'Contraire de « faible »',a:'fort',w:['fragile','frêle','délicat']},
+  {p:'Synonyme de « éclatant »',a:'brillant',w:['terne','sombre','pâle']},
+  {p:'Contraire de « vaillant »',a:'lâche',w:['courageux','brave','hardi']},
+  {p:'Synonyme de « hâte »',a:'empressement',w:['lenteur','indifférence','paresse']},
+  {p:'Contraire de « clément »',a:'sévère',w:['doux','indulgent','bienveillant']},
+  {p:'Synonyme de « réticent »',a:'hésitant',w:['enthousiaste','empressé','déterminé']},
+  {p:'Synonyme de « ardu »',a:'difficile',w:['facile','simple','aisé']},
+  {p:'Contraire de « concis »',a:'verbeux',w:['bref','succinct','laconique']},
+  {p:'Synonyme de « prolixe »',a:'bavard',w:['silencieux','concis','discret']},
+  {p:'Synonyme de « impétueux »',a:'fougueux',w:['calme','hésitant','paisible']},
+  {p:'Contraire de « innocent »',a:'coupable',w:['pur','sincère','naïf']}
+);
+
+/* ---- Intrus ---- */
+INTRUS_AV.push(
+  {items:['Atlantique','Pacifique','Indien','Sahara'],odd:'Sahara'},
+  {items:['hydrogène','oxygène','azote','sel'],odd:'sel'},
+  {items:['Molière','Racine','Corneille','Descartes'],odd:'Descartes'},
+  {items:['sonnet','roman','pièce de théâtre','théorème'],odd:'théorème'},
+  {items:['crustacé','arachnide','insecte','mollusque'],odd:'mollusque'},
+  {items:['chêne','baobab','palmier','sable'],odd:'sable'},
+  {items:[2,3,5,9],odd:9},
+  {items:['Ghana','Sénégal','Japon','Mali'],odd:'Japon'},
+  {items:['Gabon','Cameroun','Congo','Japon'],odd:'Japon'},
+  {items:['sphère','cube','pyramide','cercle'],odd:'cercle'},
+  {items:['Seine','Loire','Rhône','Sahel'],odd:'Sahel'},
+  {items:['ampère','volt','ohm','kilogramme'],odd:'kilogramme'}
+);
+
+/* ---- Raisonnement : analogies et déductions ---- */
+ANAL.push(
+  {q:'Une page fait partie d’un livre. Une scène fait partie d’une …',a:'pièce de théâtre',w:['tasse','ville','ferme']},
+  {q:'Un médecin soigne un patient. Un avocat …',a:'défend son client',w:['opère le patient','répare la voiture','prescrit un médicament']},
+  {q:'Un architecte conçoit un bâtiment. Un agronome …',a:'étudie les cultures',w:['conçoit les bâtiments','soigne les malades','trace les routes']},
+  {q:'Le calendrier indique les dates. La boussole indique …',a:'la direction',w:['la température','l’heure','la pression']},
+  {q:'Un thermomètre mesure la température. Un baromètre mesure …',a:'la pression atmosphérique',w:['la vitesse du vent','la quantité de pluie','l’humidité du sol']},
+  {q:'Le gouvernail guide un bateau. Le volant guide …',a:'une voiture',w:['un avion','un train','un sous-marin']},
+  {q:'Un chef d’orchestre dirige des musiciens. Un directeur d’entreprise dirige …',a:'des salariés',w:['des animaux','des voitures','des machines à laver']}
+);
+SYLL.push(
+  {q:'Tous les triangles équilatéraux ont trois côtés égaux. Ce triangle est équilatéral. Que peut-on conclure ?',a:'Ce triangle a trois côtés égaux.',w:['Ce triangle a quatre côtés.','Ce triangle n’a pas de côté.','Ce triangle est un carré.']},
+  {q:'Si un candidat a le diplôme requis, il peut postuler. Awa a le diplôme requis. Que peut-on conclure ?',a:'Awa peut postuler.',w:['Awa ne peut pas postuler.','Awa n’a pas de diplôme.','Awa n’a jamais postulé.']},
+  {q:'Si le stock est inférieur au seuil, on passe une commande. Le stock est inférieur au seuil. Que faut-il faire ?',a:'Passer une commande.',w:['Attendre un an.','Vendre le stock.','Ne rien faire.']},
+  {q:'Tous les clients fidèles reçoivent une remise. Mariam est une cliente fidèle. Que peut-on conclure ?',a:'Mariam reçoit une remise.',w:['Mariam ne reçoit jamais de remise.','Mariam n’est pas une cliente.','Mariam ne reviendra jamais.']}
+);
+
+/* ===== Questions : grandes personnes =====
+   Niveaux 1 à 4 : bases. Niveaux 5 à 8 : contenus exigeants (voir 04c, 04d, 04e).
+   Un tirage ne repasse pas sur une question déjà vue dans la session, tant que le
+   jeu n’a pas épuisé toutes les variantes. */
+const ADULT_GAMES=['calcul-rapide','calcul-ecole','pourcentages','suite-logique','raisonnement-logique','intrus','quiz-culture','orthographe','vocabulaire'];
+
+function questionCalcul(lvl){
+  if(lvl<=4){
+    let a,b,op,ans;
+    if(lvl<=2){
+      if(Math.random()<.5){a=rnd(10,99);b=rnd(10,99);op='+';ans=a+b;}
+      else{a=rnd(20,99);b=rnd(10,a-1);op='−';ans=a-b;}
+    }else{a=rnd(3,lvl===3?9:12);b=rnd(3,12);op='×';ans=a*b;}
+    const SP={'+':'plus','−':'moins','×':'fois'};
+    return {txt:`Combien font ${a} ${op} ${b} ?`,speak:`Combien font ${a} ${SP[op]} ${b} ?`,ans,spread:Math.max(2,Math.round(ans/8))};
+  }
+  const kinds=lvl===5?['add3','sub3','mul21','div21']:lvl===6?['mul22','div22','carre']:lvl===7?['mul31','ordre','carre']:['ordre','racine','frac','puiss'];
+  switch(pick(kinds)){
+    case 'add3':{const a=rnd(100,999),b=rnd(100,999);return {txt:`Combien font ${a} + ${b} ?`,speak:`Combien font ${a} plus ${b} ?`,ans:a+b,spread:60};}
+    case 'sub3':{const a=rnd(300,999),b=rnd(100,a-1);return {txt:`Combien font ${a} − ${b} ?`,speak:`Combien font ${a} moins ${b} ?`,ans:a-b,spread:50};}
+    case 'mul21':{const a=rnd(12,99),b=rnd(6,9);return {txt:`Combien font ${a} × ${b} ?`,speak:`Combien font ${a} fois ${b} ?`,ans:a*b,spread:25};}
+    case 'div21':{const b=rnd(6,12),q=rnd(12,40);return {txt:`Combien font ${b*q} ÷ ${b} ?`,speak:`Combien font ${b*q} divisé par ${b} ?`,ans:q,spread:4};}
+    case 'mul22':{const a=rnd(11,39),b=rnd(11,29);return {txt:`Combien font ${a} × ${b} ?`,speak:`Combien font ${a} fois ${b} ?`,ans:a*b,spread:80};}
+    case 'div22':{const b=rnd(11,25),q=rnd(11,40);return {txt:`Combien font ${b*q} ÷ ${b} ?`,speak:`Combien font ${b*q} divisé par ${b} ?`,ans:q,spread:5};}
+    case 'carre':{const n=rnd(12,30);return {txt:`Combien font ${n}² ?`,speak:`Combien font ${n} au carré ?`,ans:n*n,spread:30};}
+    case 'mul31':{const a=rnd(100,999),b=rnd(3,9);return {txt:`Combien font ${a} × ${b} ?`,speak:`Combien font ${a} fois ${b} ?`,ans:a*b,spread:150};}
+    case 'ordre':{const a=rnd(11,19),b=rnd(11,19),c=rnd(2,9),d=rnd(2,9);return {txt:`Combien font ${a} × ${b} − ${c} × ${d} ?`,speak:`Combien font ${a} fois ${b}, moins ${c} fois ${d} ?`,ans:a*b-c*d,spread:15};}
+    case 'racine':{const n=rnd(12,40);return {txt:`Combien vaut la racine carrée de ${n*n} ?`,speak:`Combien vaut la racine carrée de ${n*n} ?`,ans:n,spread:4};}
+    case 'frac':{const d=pick([4,5,8,10]),num=rnd(1,d-1),N=d*rnd(10,60);return {txt:`Combien font ${num}/${d} de ${N} ?`,speak:`Combien font ${num} sur ${d} de ${N} ?`,ans:N*num/d,spread:12};}
+    default:{const n=rnd(5,10);return {txt:`Combien font 2 puissance ${n} ?`,speak:`Combien font 2 puissance ${n} ?`,ans:2**n,spread:60};}
+  }
+}
+
+function questionPct(lvl){
+  if(lvl<=4){
+    const PCT=lvl<=2?[10,50]:[10,20,25,50];
+    const pct=pick(PCT), base=20*rnd(1,lvl>=4?15:10), ans=base*pct/100;
+    return {txt:`Combien font ${pct} % de ${base} ?`,speak:`Combien font ${pct} pour cent de ${base} ?`,ans,spread:Math.max(2,Math.round(ans/6))};
+  }
+  switch(pick(['remise','hausse','inverse','part'])){
+    case 'remise':{const P=rnd(4,40)*500,p=pick([10,15,20,25,50]),ans=P*(100-p)/100;
+      return {txt:`Un article coûte ${P} FCFA avec une remise de ${p} %. Combien paie-t-on ?`,speak:`Un article coûte ${P} francs, avec une remise de ${p} pour cent. Combien paie-t-on ?`,ans,spread:Math.max(50,Math.round(ans/10))};}
+    case 'hausse':{const N=rnd(2,30)*100,p=pick([10,20,25,50]),ans=N*(100+p)/100;
+      return {txt:`Un prix de ${N} FCFA augmente de ${p} %. Quel est le nouveau prix ?`,speak:`Un prix de ${N} francs augmente de ${p} pour cent. Quel est le nouveau prix ?`,ans,spread:Math.max(20,Math.round(ans/10))};}
+    case 'inverse':{const p=pick([10,20,25,50]),base={10:10,20:5,25:4,50:2}[p],X=base*rnd(5,60);
+      return {txt:`${p} % de quel nombre font ${X*p/100} ?`,speak:`${p} pour cent de quel nombre font ${X*p/100} ?`,ans:X,spread:Math.max(5,Math.round(X/6))};}
+    default:{const T=pick([200,300,400,500,600]),p=pick([10,25,50,75]),ans=T*p/100;
+      return {txt:`Sur ${T} visiteurs, ${p} % ont acheté un billet. Combien de billets ?`,speak:`Sur ${T} visiteurs, ${p} pour cent ont acheté un billet. Combien de billets ?`,ans,spread:Math.max(5,Math.round(ans/6))};}
+  }
+}
+
+function seqQ(seq){
+  const ans=seq[4];
+  const cells=seq.slice(0,4).map(n=>`<div class="cell">${n}</div>`).join('')+'<div class="cell q">?</div>';
+  return {type:'choice',prompt:'Quel est le nombre suivant ?',speak:'Quel est le nombre suivant ?',
+    visual:`<div class="seq">${cells}</div>`,choices:numOpts(ans,4,Math.max(2,Math.round(ans/8)),1)};
+}
+function questionSuite(lvl){
+  if(lvl<=4){
+    const type=pick(lvl<=2?['arith','geo2']:['arith','geo2','geo3','carres']);
+    let seq;
+    if(type==='arith'){const a=rnd(1,20),d=rnd(2,9);seq=[0,1,2,3,4].map(i=>a+i*d);}
+    else if(type==='geo2'){const a=rnd(1,4);seq=[0,1,2,3,4].map(i=>a*2**i);}
+    else if(type==='geo3'){const a=pick([1,2]);seq=[0,1,2,3,4].map(i=>a*3**i);}
+    else{const n=rnd(1,4);seq=[0,1,2,3,4].map(i=>(n+i)*(n+i));}
+    return seqQ(seq);
+  }
+  const type=pick(['deux','multadd','diff','carre']);
+  let seq;
+  if(type==='deux'){const a=rnd(2,20),s=rnd(2,6),b=rnd(20,60),t=rnd(2,lvl>=7?12:6);seq=[a,b,a+s,b+t,a+2*s];}
+  else if(type==='multadd'){const m=rnd(2,3),c=rnd(1,5);let v=rnd(1,6);seq=[v];for(let i=0;i<4;i++){v=i%2===0?v*m:v+c;seq.push(v);}}
+  else if(type==='diff'){let v=rnd(1,10);const d=rnd(2,5);seq=[v];for(let i=0;i<4;i++){v+=d+2*i;seq.push(v);}}
+  else{const n=rnd(1,5);seq=[0,1,2,3,4].map(i=>(n+i)*(n+i)-1);}
+  return seqQ(seq);
+}
+function makeReason(){
+  const t=pick([...ANAL,...SYLL]);
+  return {type:'choice',praise:'Bravo, bien raisonné !',prompt:t.q,speak:t.q,visual:'',choices:txtOpts(t.a,t.w)};
+}
+
+/* ---- Calcul de l’école : divisions, décimaux, fractions, priorités, PGCD, règle de trois ---- */
+const fmtNum=x=>String(Math.round(x*100)/100).replace('.',',');
+const spk=s=>s.replace(',',' virgule ');
+const gcdN=(a,b)=>b?gcdN(b,a%b):Math.abs(a);
+const mkFrac=(p,q)=>{const g=gcdN(p,q)||1;let P=p/g,Q=q/g;if(Q<0){P=-P;Q=-Q;}return {p:P,q:Q};};
+const fracStr=f=>f.q===1?String(f.p):`${f.p}/${f.q}`;
+const fracVal=f=>f.p/f.q;
+
+/* Réponses numériques : aucune réponse fausse ne reprend la bonne valeur. */
+function numChoices(ans,cands,n,fmt){
+  const f=fmt||fmtNum, A=f(ans), seen=new Set([A]), wrong=[];
+  const take=c=>{ if(c<0)return; const s=f(c); if(!seen.has(s)&&wrong.length<n-1){seen.add(s);wrong.push(s);} };
+  cands.forEach(take);
+  for(let k=1;wrong.length<n-1&&k<500;k++){take(ans+k);take(ans-k);}
+  return txtOpts(A,wrong);
+}
+/* Fractions : comparaison par forme réduite, donc sans fausse réponse équivalente. */
+function fracChoices(ans,cands,n){
+  const A=fracStr(ans), seen=new Set([A]), wrong=[];
+  const take=f=>{ if(f.p<=0)return; const s=fracStr(f); if(!seen.has(s)&&wrong.length<n-1){seen.add(s);wrong.push(s);} };
+  cands.forEach(take);
+  while(wrong.length<n-1) take(mkFrac(rnd(1,12),rnd(2,12)));
+  return txtOpts(A,wrong);
+}
+
+function ecoleQ(lvl){
+  const big=lvl>=7;
+  switch(pick(['div','decimal-mul','decimal-div','frac-add','frac-mul','frac-simpl','frac-comp','priorites','pgcd','regle','moyenne','aire'])){
+    case 'div':{
+      const b=rnd(3,big?19:12), q=rnd(big?20:6,big?150:40), r=rnd(0,b-1), A=b*q+r;
+      if(Math.random()<.5){
+        const t=`Quel est le quotient de ${A} par ${b} ?`;
+        return {prompt:t,speak:t,choices:numChoices(q,[q+1,q-1,q+2,q*10,r],4)};
+      }
+      const t=`Quel est le reste de la division de ${A} par ${b} ?`;
+      return {prompt:t,speak:t,choices:numChoices(r,[r+1,r-1,b,q],4)};
+    }
+    case 'decimal-mul':{
+      const A=rnd(12,big?999:99), m=rnd(2,big?12:9), val=A*m/10;
+      const t=`Combien font ${fmtNum(A/10)} × ${m} ?`;
+      return {prompt:t,speak:spk(t),choices:numChoices(val,[val*10,val/10,val+1,val+0.5,val-1],4)};
+    }
+    case 'decimal-div':{
+      const A=rnd(10,big?900:200), d=pick([2,4,5]), val=A/d;
+      const t=`Combien font ${A} ÷ ${d} ?`;
+      return {prompt:t,speak:t,choices:numChoices(val,[val*10,val/10,val+0.5,val-0.5,val+1],4)};
+    }
+    case 'frac-add':{
+      const den=()=>pick([2,3,4,5,6,8,10]);
+      const a=rnd(1,7),b=den(),c=rnd(1,7),d=den();
+      const ans=mkFrac(a*d+c*b,b*d);
+      const t=`Calcule et simplifie : ${a}/${b} + ${c}/${d}`;
+      return {prompt:t,speak:`Calcule et simplifie : ${a} sur ${b} plus ${c} sur ${d}`,
+        choices:fracChoices(ans,[mkFrac(a+c,b+d),mkFrac(a+c,b*d),mkFrac(a*c,b+d),mkFrac(a*d+c*b,b*d+1)],4)};
+    }
+    case 'frac-mul':{
+      const den=()=>pick([2,3,4,5,6,7,9]);
+      const a=rnd(1,8),b=den(),c=rnd(1,8),d=den();
+      const ans=mkFrac(a*c,b*d);
+      const t=`Calcule et simplifie : ${a}/${b} × ${c}/${d}`;
+      return {prompt:t,speak:`Calcule et simplifie : ${a} sur ${b} fois ${c} sur ${d}`,
+        choices:fracChoices(ans,[mkFrac(a+c,b+d),mkFrac(a*c,b+d),mkFrac(a+c,b*d),mkFrac(a*d,b*c)],4)};
+    }
+    case 'frac-simpl':{
+      const k=rnd(2,big?9:6), p=rnd(2,9), q=rnd(p+1,big?19:14);
+      const ans=mkFrac(p,q);
+      const t=`Simplifie la fraction ${p*k}/${q*k}`;
+      return {prompt:t,speak:`Simplifie la fraction ${p*k} sur ${q*k}`,
+        choices:fracChoices(ans,[mkFrac(p+1,q),mkFrac(p,q+1),mkFrac(q,p),mkFrac(p*k,q*k+1)],4)};
+    }
+    case 'frac-comp':{
+      const dens=[2,3,4,5,6,7,8,9,10,12], set=[];
+      while(set.length<4){const f=mkFrac(rnd(1,11),pick(dens)); if(!set.some(s=>fracStr(s)===fracStr(f)))set.push(f);}
+      const best=set.reduce((a,b)=>fracVal(b)>fracVal(a)?b:a);
+      return {prompt:'Quelle est la plus grande de ces fractions ?',speak:'Quelle est la plus grande de ces fractions ?',
+        choices:txtOpts(fracStr(best),set.filter(s=>s!==best).map(fracStr))};
+    }
+    case 'priorites':{
+      const A=rnd(2,big?30:12), B=rnd(2,big?12:9), C=rnd(2,big?9:6), E=rnd(2,6), k=rnd(1,big?20:9), D=E*k;
+      const ans=A+B*C-k;
+      const t=`Calcule : ${A} + ${B} × ${C} − ${D} ÷ ${E}`;
+      return {prompt:t,speak:`Calcule : ${A} plus ${B} fois ${C} moins ${D} divisé par ${E}`,
+        choices:numChoices(ans,[((A+B)*C-D)/E,(A+B*C-D)/E,(A+B)*C-k,A+B*C-D*E,A*B+C-k],4)};
+    }
+    case 'pgcd':{
+      const pairs=[[2,3],[3,4],[2,5],[3,5],[4,5],[5,6],[5,7],[3,7]];
+      const [x,y]=pick(pairs), g=rnd(2,big?12:8);
+      const t=`Quel est le PGCD de ${x*g} et ${y*g} ?`;
+      return {prompt:t,speak:t,choices:numChoices(g,[x*y*g,g*2,g+1,x*g],4)};
+    }
+    case 'regle':{
+      const N=rnd(3,12), m=rnd(20,big?900:300)*5, P=N*m, k=rnd(2,big?30:15), ans=m*k;
+      const t=`Si ${N} cahiers coûtent ${P} FCFA, combien coûtent ${k} cahiers ?`;
+      return {prompt:t,speak:`Si ${N} cahiers coûtent ${P} francs, combien coûtent ${k} cahiers ?`,
+        choices:numChoices(ans,[m*(k+1),m*(k-1),P*k,ans*2],4)};
+    }
+    case 'moyenne':{
+      let notes=null;
+      while(!notes){const a=[rnd(6,18),rnd(6,18),rnd(6,18)], m=rnd(8,15), d=4*m-(a[0]+a[1]+a[2]); if(d>=0&&d<=20)notes=[...a,d];}
+      const s=notes.reduce((x,y)=>x+y,0), ans=s/4;
+      const t=`Quelle est la moyenne des notes ${notes.join(', ')} ?`;
+      return {prompt:t,speak:t,choices:numChoices(ans,[s,ans+1,ans-1,s/2],4)};
+    }
+    default:{
+      const L=rnd(15,big?180:95)/10, W=rnd(2,9), ans=Math.round(L*W*10)/10;
+      const t=`Quelle est l’aire d’un rectangle de ${fmtNum(L)} m sur ${W} m ?`;
+      return {prompt:t,speak:spk(t),choices:numChoices(ans,[2*(L+W),ans+L,ans*10,ans+1],4,x=>fmtNum(x)+' m²')};
+    }
+  }
+}
+
+function makeAdults(gid,lvl){
+  switch(gid){
+    case 'calcul-rapide':{
+      const c=questionCalcul(lvl);
+      return {type:'choice',prompt:c.txt,speak:c.speak,visual:'',choices:numOpts(c.ans,4,c.spread,0)};
+    }
+    case 'calcul-ecole':{
+      const c=ecoleQ(lvl);
+      return {type:'choice',praise:'Bravo, le calcul est juste !',prompt:c.prompt,speak:c.speak,visual:'',choices:c.choices};
+    }
+    case 'pourcentages':{
+      const c=questionPct(lvl);
+      return {type:'choice',prompt:c.txt,speak:c.speak,visual:'',choices:numOpts(c.ans,4,c.spread,0)};
+    }
+    case 'suite-logique':
+      if(lvl>=5&&Math.random()<.35)return makeReason();
+      return questionSuite(lvl);
+    case 'raisonnement-logique':
+      return makeReason();
+    case 'intrus':{
+      const g=pick(lvl>=5?INTRUS_AV:INTRUS);
+      return {type:'choice',prompt:'Lequel ne va pas avec les autres ?',speak:'Lequel ne va pas avec les autres ?',visual:'',
+        choices:shuffle(g.items).map(w=>({ok:w===g.odd,html:`<span class="ctext">${w}</span>`}))};
+    }
+    case 'quiz-culture':{
+      const t=pick(lvl>=5?QUIZ_AV:QUIZ);
+      return {type:'choice',praise:'Bravo, c’est la bonne réponse !',prompt:t.q,speak:t.q,visual:'',choices:txtOpts(t.a,t.w)};
+    }
+    case 'orthographe':{
+      if(lvl>=5&&Math.random()<.5){
+        const g=pick(GRAMMAR);
+        return {type:'choice',praise:`Bravo ! « ${g.a} » est la bonne forme.`,prompt:g.p,speak:g.p,visual:'',choices:txtOpts(g.a,g.w)};
+      }
+      const t=pick(lvl>=5?ORTHO_AV:ORTHO);
+      return {type:'choice',praise:`Bravo ! On écrit « ${t[0]} ».`,prompt:'Laquelle de ces orthographes est correcte ?',speak:'Laquelle de ces orthographes est correcte ?',visual:'',
+        choices:shuffle(t.map((x,i)=>({x,ok:i===0}))).map(o=>({ok:o.ok,html:`<span class="ctext">${o.x}</span>`}))};
+    }
+    case 'vocabulaire':{
+      const t=pick(lvl>=5?VOCAB_AV:VOCAB);
+      return {type:'choice',praise:`Bravo ! ${t.a} !`,prompt:t.p,speak:t.p,visual:'',choices:txtOpts(t.a,t.w)};
+    }
+    default:return null;
+  }
+}
+
+/* Dispatch brut, puis tirage sans répétition par jeu. */
+function makeQuestionRaw(gid,lvl){
+  if(LANG_GAMES[gid])return makeLangue(gid,lvl);
+  if(KQ_GAMES[gid])return makeKidQuiz(gid,lvl);
+  if(DEF_GAMES[gid])return makeDefinition(gid,lvl);
+  if(CULT_GAMES[gid])return makeCulture(gid,lvl);
+  if(ADULT_GAMES.includes(gid))return makeAdults(gid,lvl);
+  return makeKids(gid,lvl);
+}
+const SEEN={};
+function makeQuestion(gid,lvl){
+  const seen=SEEN[gid]||(SEEN[gid]=new Set());
+  let q=null;
+  for(let i=0;i<60;i++){
+    q=makeQuestionRaw(gid,lvl);
+    if(!q)return q;
+    const key=q.prompt+'|'+(q.visual||'')+'|'+(q.choices||[]).map(c=>c.html).join(',');
+    if(!seen.has(key)){seen.add(key);return q;}
+  }
+  seen.clear();
+  return q;
+}
+
+/* ===== Déroulement d’une partie ===== */
+let R=null,VIEW='home',PARAM=null,GATE=null,RESET_ARMED=false;
+
+function startGame(gid){
+  clearTimeout(R&&R.timer);
+  R={gid,lvl:levelOf(gid),total:5,k:0,errors:0,firstOk:0,q:null,locked:false,msg:'',flash:null,flashKind:null,timer:null,result:null};
+  VIEW='game';
+  nextQ();
+}
+function nextQ(){
+  R.k++;
+  R.q=makeQuestion(R.gid,R.lvl);
+  R.q.attempts=0;R.locked=false;R.msg='';R.flash=null;R.flashKind=null;
+  render();
+  say(R.q.speak,R.q.speakLang);
+}
+function correct(msg){
+  if(R.locked)return;
+  R.locked=true;
+  if(R.q.attempts===0)R.firstOk++;
+  R.msg=msg||R.q.praise||'Bravo !';
+  R.flash=null;R.flashKind=null;
+  beep('ok');burst();render();say(R.msg);
+  R.timer=setTimeout(()=>{if(R.k>=R.total)finishRound();else nextQ();},1400);
+}
+function wrong(msg,kind,i){
+  if(R.locked)return;
+  R.errors++;R.q.attempts++;
+  R.msg=msg;R.flashKind=kind||null;R.flash=(i===undefined?null:i);
+  beep('no');render();say(msg);
+}
+function handleTile(i){
+  if(R.locked)return;
+  const q=R.q,tile=q.tiles[i];
+  if(tile.used)return;
+  const expected=q.word[q.filled.length];
+  if(tile.ch===expected){
+    tile.used=true;q.filled.push(i);R.msg='';R.flash=null;
+    if(q.filled.length===q.word.length)correct(`Bravo ! C’est « ${q.word} » !`);
+    else{beep('tap');render();}
+  }else{
+    wrong('Essaie une autre lettre !','tile',i);
+  }
+}
+function checkBadges(list){
+  const p=PR();
+  for(const k in BADGES){
+    const b=BADGES[k];
+    if((!b.mode||b.mode===MODE)&&!p.badges.includes(k)&&b.test(p)){p.badges.push(k);list.push(b);}
+  }
+}
+function finishRound(){
+  const g=GAMES[R.gid], p=PR();
+  const stars=R.errors===0?3:(R.errors<=3?2:1);
+  const pr=p.played[R.gid]||{best:0,runs:0,perfect:false};
+  const before=pr.best||0;
+  pr.best=Math.max(before,stars);
+  pr.runs=(pr.runs||0)+1;
+  if(R.errors===0)pr.perfect=true;
+  p.played[R.gid]=pr;
+  const gained=pr.best-before;
+  const coins=5+stars*2;
+  S.coins+=coins;
+  if(stars>=2&&!p.skills.includes(g.skill))p.skills.push(g.skill);
+  const oldLvl=levelOf(R.gid);
+  const rate=R.firstOk/R.total;
+  let lvl=oldLvl;
+  if(rate>=0.8&&lvl<8)lvl++;
+  else if(rate<0.5&&lvl>1)lvl--;
+  p.lvl[R.gid]=lvl;
+  const newBadges=[];
+  checkBadges(newBadges);
+  save();
+  R.result={stars,coins,gained,newBadges,up:lvl>oldLvl};
+  VIEW='result';
+  render();
+}
+function gateAnswer(v){
+  if(v===GATE.ans){GATE.done=true;go('parent');}
+  else{GATE.msg='Pas tout à fait, essaie encore !';render();}
+}
+function buyOrWear(id){
+  const a=ACCS.find(x=>x.id===id);if(!a)return;
+  if(S.owned.includes(id)){S.avatar.acc=S.avatar.acc===id?null:id;}
+  else if(S.coins>=a.cost){S.coins-=a.cost;S.owned.push(id);S.avatar.acc=id;}
+  save();render();
+}
+
+/* ===== Navigation et vues ===== */
+function hud(){
+  const p=PR(), ts=totalStars(p), lv=1+Math.floor(ts/8), pct=Math.round(((ts%8)/8)*100);
+  return `<div class="hud"><span class="chip">⭐ ${ts}</span><span class="chip">🪙 ${S.coins}</span><span class="chip">Niveau ${lv}</span></div><div class="bar"><span style="width:${pct}%"></span></div>`;
+}
+function go(v,p){
+  VIEW=v;PARAM=p||null;
+  if(v!=='parent')RESET_ARMED=false;
+  if(v==='world'&&PARAM){
+    const w=curWorlds().find(x=>x.id===PARAM);
+    if(w&&worldStatus(w)!=='locked'&&!PR().visited.includes(PARAM)){PR().visited.push(PARAM);save();}
+  }
+  window.scrollTo(0,0);
+  render();
+}
+function render(){
+  switch(VIEW){
+    case 'home':viewHome();break;
+    case 'map':viewMap();break;
+    case 'world':viewWorld(PARAM);break;
+    case 'perso':viewPerso();break;
+    case 'gate':viewGate();break;
+    case 'parent':viewParent();break;
+    case 'game':viewGame();break;
+    case 'result':viewResult();break;
+  }
+}
+function viewHome(){
+  const te=totalStars(S.m.enfants), ta=totalStars(S.m.adultes);
+  $app.innerHTML=`<h1>L’Académie<br>des petits génies</h1>
+<div class="hero">${avatarSVG()}</div>
+<div class="hud"><span class="chip">🪙 ${S.coins}</span><span class="chip">⭐ enfants : ${te}</span><span class="chip">⭐ grandes personnes : ${ta}</span></div>
+<button class="mode enfants" data-act="mode" data-id="enfants"><span>🧒 Espace enfants</span><small>Pour les petits génies de 3 à 10 ans : chiffres, lettres, animaux, langues…</small></button>
+<button class="mode adultes" data-act="mode" data-id="adultes"><span>🧑 Espace grandes personnes</span><small>Calcul mental, logique, culture générale et langue</small></button>
+<button class="btn blue" data-act="go-perso">👕 Mon personnage et mes badges</button>
+<button class="btn ghost small center" data-act="go-gate">🔒 Espace parent</button>
+<p class="foot">Aucune publicité · aucun achat · aucun lien externe</p>`;
+}
+function viewMap(){
+  const p=PR(), ws=curWorlds(), at=p.at||ws[0].id;
+  const items=ws.map((w,idx)=>{
+    const st=worldStatus(w);
+    const got=w.games.reduce((a,g)=>a+best(p,g),0);
+    const label=st==='locked'?`🔒 Il faut ${w.need} ⭐`:st==='soon'?'Bientôt disponible':`${w.games.length} jeux · ${got} / ${w.games.length*3} ⭐`;
+    const tok=at===w.id?`<span class="tok">${avatarSVG()}</span>`:'';
+    return `<button class="world" data-act="open-world" data-id="${w.id}" ${st==='locked'?'disabled':''}>
+<span class="wico" style="background:${w.color}">${w.icon}</span>
+<span class="wtxt"><b>${idx+1}. ${w.name}</b><small>${label}</small></span>${tok}</button>`;
+  }).join('');
+  $app.innerHTML=`<div class="top"><button class="btn ghost small" data-act="go-home">← Accueil</button><span class="chip">${MODES[MODE].icon} ${MODES[MODE].name}</span></div>
+${hud()}
+${MODE==='enfants'?`<p class="small-note">🎓 Niveau scolaire : ${NIVEAUX[S.niveau].name} (${NIVEAUX[S.niveau].cycle}) · réglable dans l’espace parent</p>`:''}
+${items}
+<p class="small-note">Touche un monde pour y jouer. Ton personnage te suit sur la carte.</p>`;
+}
+function viewWorld(id){
+  const w=curWorlds().find(x=>x.id===id);
+  if(!w){VIEW='map';return viewMap();}
+  const cards=w.games.map(gid=>{
+    const g=GAMES[gid],b=best(PR(),gid);
+    return `<div class="card game"><div class="gico">${g.icon}</div><div class="gtxt"><b>${g.title}</b><small>${g.desc}</small><span class="stars-s">${'★'.repeat(b)}${'☆'.repeat(3-b)}</span></div><button class="btn green small" data-act="play" data-id="${gid}">Jouer</button></div>`;
+  }).join('');
+  $app.innerHTML=`<div class="top"><button class="btn ghost small" data-act="go-map">← Carte</button><span class="chip">${w.icon} ${w.name}</span></div>
+${w.note?`<div class="card"><small>${w.note}</small></div>`:''}
+${cards||'<div class="card"><p>Ce monde arrive bientôt. Reviens vite !</p></div>'}`;
+}
+function viewGame(){
+  const q=R.q;
+  const dots=Array.from({length:R.total},(_,i)=>`<span class="${i<R.k-1?'done':i===R.k-1?'now':''}"></span>`).join('');
+  let body='';
+  if(q.type==='choice'){
+    body=`<div class="choices">${q.choices.map((c,i)=>`<button class="choice${q.wide?' wide':''}${R.flashKind==='choice'&&R.flash===i?' wrong':''}${R.locked&&c.ok?' right':''}" data-act="pick" data-i="${i}" ${R.locked?'disabled':''}>${c.html}</button>`).join('')}</div>`;
+  }else if(q.type==='collect'){
+    const trees=[];
+    for(let i=0;i<q.total;i++){
+      if(!q.picked.has(i))trees.push(`<button class="apple" data-act="pick-apple" data-i="${i}" aria-label="Pomme ${i+1}">🍎</button>`);
+    }
+    const basket=[...q.picked].map(i=>`<button class="apple" data-act="unpick" data-i="${i}" aria-label="Remettre la pomme">🍎</button>`).join('');
+    body=`<div class="tree">${trees.join('')}</div>
+<div class="basket"><span class="lbl">Ton panier (touche une pomme pour la remettre)</span>${basket}</div>
+<button class="btn green" data-act="validate" ${R.locked?'disabled':''}>Valider ✅</button>`;
+  }else if(q.type==='spell'){
+    const slots=Array.from({length:q.word.length},(_,p)=>`<div class="slot">${q.filled[p]!==undefined?q.tiles[q.filled[p]].ch:''}</div>`).join('');
+    const tiles=q.tiles.map((t,i)=>`<button class="tile${t.used?' used':''}${R.flashKind==='tile'&&R.flash===i?' wrong':''}" data-act="letter" data-i="${i}">${t.ch}</button>`).join('');
+    body=`<div class="bigemo">${q.emoji}</div><div class="slots">${slots}</div><div class="tiles">${tiles}</div>`;
+  }
+  $app.innerHTML=`<div class="gamebar"><button class="btn ghost small" data-act="quit">✕ Quitter</button><div class="dots">${dots}</div></div>
+<div class="card prompt"><p class="ptxt">${q.prompt}</p><button class="speaker" data-act="speak" aria-label="Écouter la consigne">🔊</button></div>
+${q.visual?`<div class="visual">${q.visual}</div>`:''}
+${body}
+<p class="msg" aria-live="polite">${R.msg}</p>
+<p class="small-note">${GAMES[R.gid].title} · niveau ${R.lvl}</p>`;
+}
+
+function viewResult(){
+  const r=R.result;
+  const msgs={3:'Parfait, petit génie !',2:'Très bien !',1:'Bravo, tu as terminé !'};
+  const nb=r.newBadges.map(b=>`<div class="newb">${b.icon} Nouveau badge : <b>${b.name}</b></div>`).join('');
+  $app.innerHTML=`<div class="card result">
+<h2>${msgs[r.stars]}</h2>
+<div class="stars-big">${'★'.repeat(r.stars)}${'☆'.repeat(3-r.stars)}</div>
+<p>+${r.coins} 🪙${r.gained>0?` · +${r.gained} ⭐ nouvelles`:''}${r.up?' · Défi suivant débloqué !':''}</p>
+${nb}
+<button class="btn green" data-act="result-again">🔁 Rejouer</button>
+<button class="btn blue" data-act="result-world">Autres jeux de ce monde</button>
+<button class="btn ghost" data-act="result-map">🗺️ Retour à la carte</button>
+</div>`;
+  if(r.stars>=2)burst();
+}
+function viewPerso(){
+  const sw=(arr,key,act)=>arr.map((c,i)=>`<button class="sw${S.avatar[key]===i?' on':''}" style="background:${c}" data-act="${act}" data-i="${i}" aria-label="Couleur ${i+1}"></button>`).join('');
+  const accs=ACCS.map(a=>{
+    const owned=S.owned.includes(a.id),worn=S.avatar.acc===a.id;
+    const btn=!owned
+      ?`<button class="btn gold small" data-act="acc" data-id="${a.id}" ${S.coins<a.cost?'disabled':''}>🪙 ${a.cost}</button>`
+      :`<button class="btn ${worn?'ghost':'blue'} small" data-act="acc" data-id="${a.id}">${worn?'Retirer':'Porter'}</button>`;
+    return `<div class="acc"><span class="e">${a.e}</span>${btn}</div>`;
+  }).join('');
+  const got=k=>S.m.enfants.badges.includes(k)||S.m.adultes.badges.includes(k);
+  const badges=Object.keys(BADGES).map(k=>{
+    const b=BADGES[k];
+    const tag=b.mode==='adultes'?' (adultes)':b.mode==='enfants'?' (enfants)':'';
+    return `<div class="badge ${got(k)?'got':''}"><span>${b.icon}</span><small>${b.name}${tag}</small></div>`;
+  }).join('');
+  $app.innerHTML=`<div class="top"><button class="btn ghost small" data-act="go-home">← Accueil</button><span class="chip">🪙 ${S.coins}</span></div>
+<h2>Mon personnage</h2>
+<div class="hero">${avatarSVG()}</div>
+<div class="card"><b>Peau</b><div class="row">${sw(SKINS,'skin','set-skin')}</div>
+<b>Cheveux</b><div class="row">${sw(HAIRS,'hair','set-hair')}</div>
+<b>Vêtements</b><div class="row">${sw(SHIRTS,'shirt','set-shirt')}</div></div>
+<div class="card"><b>Boutique d’accessoires</b><div class="accs">${accs}</div>
+<small>Gagne des 🪙 en jouant pour débloquer des accessoires.</small></div>
+<div class="card"><b>Mes badges</b><div class="badges">${badges}</div></div>`;
+}
+function viewGate(){
+  if(!GATE){
+    const a=rnd(6,9),b=rnd(3,9),ans=a*b;
+    const wr=new Set();
+    while(wr.size<3){const w=ans+pick([-10,-6,-3,-2,-1,1,2,3,6,10]);if(w>0&&w!==ans)wr.add(w);}
+    GATE={a,b,ans,opts:shuffle([ans,...wr]),msg:'',done:false};
+  }
+  $app.innerHTML=`<div class="top"><button class="btn ghost small" data-act="go-home">← Accueil</button></div>
+<div class="card"><h2>Espace parent</h2>
+<p>Cette zone est réservée aux adultes.</p>
+<p class="big">Combien font ${GATE.a} × ${GATE.b} ?</p>
+<div class="choices">${GATE.opts.map(o=>`<button class="choice" data-act="gate-ans" data-v="${o}"><span class="e">${o}</span></button>`).join('')}</div>
+<p class="msg">${GATE.msg}</p></div>`;
+}
+function modeSummary(id){
+  const p=S.m[id], md=MODES[id], ts=totalStars(p), lv=1+Math.floor(ts/8);
+  const rows=md.worlds.map(w=>{
+    const st=worldStatus(w,p);
+    if(st==='locked')return `<li>${w.icon} ${w.name} : verrouillé (il faut ${w.need} ⭐)</li>`;
+    if(st==='soon')return `<li>${w.icon} ${w.name} : bientôt disponible</li>`;
+    const got=w.games.reduce((a,g)=>a+best(p,g),0);
+    return `<li>${w.icon} ${w.name} : ${got} / ${w.games.length*3} ⭐${p.visited.includes(w.id)?'':' · pas encore visité'}</li>`;
+  }).join('');
+  const skills=[...new Set(md.worlds.flatMap(w=>w.games).map(g=>GAMES[g].skill))]
+    .map(s=>`<li>${p.skills.includes(s)?'✅':'⬜'} ${s}</li>`).join('');
+  return `<div class="card"><b>${md.icon} ${md.name}</b>
+<ul class="ul"><li>⭐ ${ts} étoiles · niveau ${lv} · 🏅 ${p.badges.length} badges · 🎮 ${Object.keys(p.played).length} jeux essayés</li></ul>
+<ul class="ul">${rows}</ul><small>Compétences</small><ul class="ul">${skills}</ul></div>`;
+}
+function viewParent(){
+  const cycles=['Maternelle','Primaire','Collège','Lycée'];
+  const niv=cycles.map(c=>`<small>${c}</small><div class="row">${NIVEAUX.map((n,i)=>n.cycle===c?`<button class="btn small ${S.niveau===i?'blue':'ghost'}" data-act="niveau" data-i="${i}">${n.name}</button>`:'').join('')}</div>`).join('');
+  $app.innerHTML=`<div class="top"><button class="btn ghost small" data-act="go-home">← Accueil</button></div>
+<h2>Espace parent</h2>
+${modeSummary('enfants')}
+${modeSummary('adultes')}
+<div class="card"><b>Réglages</b>
+<small>Niveau scolaire de départ des jeux enfants : ${NIVEAUX[S.niveau].name} (${NIVEAUX[S.niveau].cycle}). Il règle la difficulté de départ ; le jeu l’ajuste ensuite.</small>
+${niv}
+<small>Contenus linguistiques : traductions de base, à faire vérifier par des locuteurs natifs avant diffusion large.</small>
+<div class="row"><button class="btn small ${S.sound?'blue':'ghost'}" data-act="sound">${S.sound?'🔊 Sons et voix activés':'🔇 Sons et voix coupés'}</button></div>
+<small>Temps de jeu : ${Math.round(S.seconds/60)} min</small>
+<button class="btn ${RESET_ARMED?'gold':'ghost'}" data-act="reset">${RESET_ARMED?'Confirmer la remise à zéro':'Remettre toute la progression à zéro'}</button>
+</div>
+<p class="small-note">Aucune donnée n’est envoyée en ligne. La progression reste dans ce navigateur. Aucune publicité, aucun achat, aucun lien externe.</p>`;
+}
+
+/* ===== Actions (délégation de clics) ===== */
+function handleAction(t){
+  const a=t.dataset.act;
+  const i=t.dataset.i!==undefined?Number(t.dataset.i):null;
+  switch(a){
+    case 'go-home':go('home');break;
+    case 'mode':MODE=t.dataset.id;go('map');break;
+    case 'go-map':go('map');break;
+    case 'go-perso':go('perso');break;
+    case 'go-gate':GATE=null;go('gate');break;
+    case 'open-world':PR().at=t.dataset.id;save();go('world',t.dataset.id);break;
+    case 'play':startGame(t.dataset.id);break;
+    case 'quit':clearTimeout(R.timer);go('world',GAMES[R.gid].world);break;
+    case 'speak':say(R.q.speak,R.q.speakLang);break;
+    case 'pick':
+      if(!R.locked){
+        const c=R.q.choices[i];
+        if(c.ok)correct();
+        else wrong(pick(['Essaie encore !','Presque !','Tu peux réessayer !']),'choice',i);
+      }
+      break;
+    case 'pick-apple':if(!R.locked){R.q.picked.add(i);R.msg='';render();}break;
+    case 'unpick':if(!R.locked){R.q.picked.delete(i);R.msg='';render();}break;
+    case 'validate':
+      if(!R.locked){
+        const n=R.q.picked.size;
+        if(n===R.q.target)correct();
+        else wrong(n===0?'Ramasse d’abord des pommes !':`Tu en as ${n}. Il en faut ${R.q.target}.`,'validate');
+      }
+      break;
+    case 'letter':handleTile(i);break;
+    case 'set-skin':S.avatar.skin=i;save();render();break;
+    case 'set-hair':S.avatar.hair=i;save();render();break;
+    case 'set-shirt':S.avatar.shirt=i;save();render();break;
+    case 'acc':buyOrWear(t.dataset.id);break;
+    case 'gate-ans':gateAnswer(Number(t.dataset.v));break;
+    case 'niveau':S.niveau=i;S.m.enfants.lvl={};save();render();break;
+    case 'sound':S.sound=!S.sound;save();render();break;
+    case 'reset':
+      if(!RESET_ARMED){RESET_ARMED=true;render();break;}
+      S=defaultState();MODE='enfants';save();
+      RESET_ARMED=false;R=null;GATE=null;
+      go('home');
+      break;
+    case 'result-again':startGame(R.gid);break;
+    case 'result-world':go('world',GAMES[R.gid].world);break;
+    case 'result-map':go('map');break;
+  }
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');
+  if(!t||t.disabled)return;
+  unlockAudio();
+  handleAction(t);
+});
+
+/* Temps de jeu : compté quand l’onglet est visible */
+setInterval(()=>{if(!document.hidden){S.seconds+=5;save();}},5000);
+
+render();
+</script>
+</body>
+</html>
